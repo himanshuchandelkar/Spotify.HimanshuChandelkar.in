@@ -1,0 +1,44 @@
+# Search & AI Answer Engine Crawl Directives for spotify.HimanshuChandelkar.in
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /adminlogin
+Disallow: /spotify-callback.html
+
+# Explicitly welcome AI search & citation bots
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /adminlogin
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /adminlogin
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /adminlogin
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /adminlogin
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /adminlogin
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /adminlogin
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin
+Disallow: /adminlogin
+
+Sitemap: https://spotify.himanshuchandelkar.in/sitemap.xml

@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, ListMusic, Search, X } from 'lucide-react';
+import React, { useMemo, useRef, useState } from 'react';
+import { ArrowUpRight, Check, Copy, ListMusic, Search, X } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { ActionButton, Playlist } from '../types/site';
 import { formatTotalDuration, getContrastTextColor, sanitizeExternalUrl } from '../utils/crypto';
+import { DEFAULT_PLAYLIST_CATEGORIES, resolvePlaylistCategory } from '../utils/playlistCategory';
 import { IconGlyph } from './IconGlyph';
 import { ResilientImage } from './ResilientImage';
 import { ShowcaseHeader } from './ShowcaseHeader';
@@ -12,9 +13,12 @@ export const ShowcasePage: React.FC = () => {
   const { config, showToast } = useSite();
   const { brand, hero, curator, theme, playlists } = config;
 
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedMood, setSelectedMood] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activePlaylistId, setActivePlaylistId] = useState<string | null>(null);
+  const [copiedPlaylistId, setCopiedPlaylistId] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
 
   const accent = theme.accentColor || '#1DB954';
   const accentText = getContrastTextColor(accent);
@@ -29,28 +33,62 @@ export const ShowcasePage: React.FC = () => {
     [visiblePlaylists]
   );
 
-  const moods = useMemo(() => {
-    const unique = Array.from(new Set(visiblePlaylists.map((p) => p.mood).filter(Boolean)));
-    return ['All', ...unique];
+  const categories = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const cat of DEFAULT_PLAYLIST_CATEGORIES) {
+      counts.set(cat, 0);
+    }
+    for (const pl of visiblePlaylists) {
+      const resolved = resolvePlaylistCategory(pl);
+      counts.set(resolved, (counts.get(resolved) || 0) + 1);
+    }
+    const items = Array.from(counts.entries())
+      .filter(([name, count]) =>
+        count > 0 || (DEFAULT_PLAYLIST_CATEGORIES as readonly string[]).includes(name)
+      )
+      .map(([name, count]) => ({ name, count }));
+
+    return [{ name: 'All', count: visiblePlaylists.length }, ...items];
   }, [visiblePlaylists]);
+
+  const categoryScopedPlaylists = useMemo(() => {
+    if (selectedCategory === 'All') return visiblePlaylists;
+    return visiblePlaylists.filter(
+      (p) => resolvePlaylistCategory(p) === selectedCategory
+    );
+  }, [visiblePlaylists, selectedCategory]);
+
+  const moods = useMemo(() => {
+    const unique = Array.from(
+      new Set(categoryScopedPlaylists.map((p) => p.mood).filter(Boolean))
+    );
+    return ['All', ...unique];
+  }, [categoryScopedPlaylists]);
 
   const filteredPlaylists = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    return visiblePlaylists.filter((playlist) => {
+    return categoryScopedPlaylists.filter((playlist) => {
       const moodMatch = selectedMood === 'All' || playlist.mood === selectedMood;
       if (!moodMatch) return false;
       if (!query) return true;
+      const categoryLabel = resolvePlaylistCategory(playlist).toLowerCase();
       const inMeta =
         playlist.title.toLowerCase().includes(query) ||
         playlist.description.toLowerCase().includes(query) ||
-        playlist.mood.toLowerCase().includes(query);
+        playlist.mood.toLowerCase().includes(query) ||
+        categoryLabel.includes(query);
       const inTracks = playlist.tracks.some(
         (t) =>
           t.title.toLowerCase().includes(query) || t.artist.toLowerCase().includes(query)
       );
       return inMeta || inTracks;
     });
-  }, [visiblePlaylists, selectedMood, searchQuery]);
+  }, [categoryScopedPlaylists, selectedMood, searchQuery]);
+
+  const handleSelectCategory = (category: string) => {
+    setSelectedCategory(category);
+    setSelectedMood('All');
+  };
 
   const activePlaylist = useMemo(
     () => visiblePlaylists.find((p) => p.id === activePlaylistId) || null,
@@ -74,6 +112,48 @@ export const ShowcasePage: React.FC = () => {
       const el = document.getElementById('playlists');
       el?.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  const handleCopyPlaylistLink = async (playlist: Playlist) => {
+    const targetUrl = sanitizeExternalUrl(playlist.spotifyUrl);
+    if (!playlist.spotifyUrl?.trim() || targetUrl === '#') {
+      showToast('No Spotify link configured for this playlist', 'error');
+      return;
+    }
+
+    let copiedOk = false;
+    try {
+      await navigator.clipboard.writeText(targetUrl);
+      copiedOk = true;
+    } catch {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = targetUrl;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        copiedOk = document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch {
+        copiedOk = false;
+      }
+    }
+
+    if (!copiedOk) {
+      showToast('Unable to copy link in this browser context', 'error');
+      return;
+    }
+
+    setCopiedPlaylistId(playlist.id);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedPlaylistId((prev) => (prev === playlist.id ? null : prev));
+    }, 1800);
+    showToast(`Copied "${playlist.title}" Spotify link`);
   };
 
   const handleActionButton = async (btn: ActionButton) => {
@@ -116,12 +196,16 @@ export const ShowcasePage: React.FC = () => {
         : 'bg-zinc-900/90 border border-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-800';
 
     if (btn.actionType === 'link') {
+      const targetHref = sanitizeExternalUrl(btn.url);
+      const isIdentityLink =
+        targetHref.includes('open.spotify.com/user/') ||
+        targetHref.toLowerCase().includes('himanshuchandelkar.in');
       return (
         <a
           key={btn.id}
-          href={sanitizeExternalUrl(btn.url)}
+          href={targetHref}
           target="_blank"
-          rel="noopener noreferrer"
+          rel={isIdentityLink ? 'me noopener noreferrer' : 'noopener noreferrer'}
           style={styleProps}
           className={`${baseClasses} ${variantClasses}`}
         >
@@ -280,7 +364,7 @@ export const ShowcasePage: React.FC = () => {
                   <a
                     href={sanitizeExternalUrl(brand.spotifyProfileUrl)}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="me noopener noreferrer"
                     style={{ backgroundColor: accent, color: accentText }}
                     className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] rounded-lg text-sm font-semibold transition-all duration-150 hover:opacity-95 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
@@ -311,8 +395,10 @@ export const ShowcasePage: React.FC = () => {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#111113] via-black/40 to-transparent" />
                       <div className="absolute inset-x-0 bottom-0 p-5 space-y-1">
-                        <div className="flex items-center gap-2 text-xs text-zinc-300">
-                          <span className="font-medium text-white">Featured Playlist</span>
+                        <div className="flex items-center gap-2 text-xs text-zinc-300 truncate">
+                          <span className="font-medium text-white">Featured</span>
+                          <span aria-hidden="true">·</span>
+                          <span>{resolvePlaylistCategory(featuredPlaylist)}</span>
                           <span aria-hidden="true">·</span>
                           <span>{featuredPlaylist.mood}</span>
                           <span aria-hidden="true">·</span>
@@ -474,13 +560,14 @@ export const ShowcasePage: React.FC = () => {
               <span>
                 Showing {filteredPlaylists.length} of {visiblePlaylists.length}
               </span>
-              {(searchQuery.trim() || selectedMood !== 'All') && (
+              {(searchQuery.trim() || selectedCategory !== 'All' || selectedMood !== 'All') && (
                 <>
                   <span aria-hidden="true">·</span>
                   <button
                     type="button"
                     onClick={() => {
                       setSearchQuery('');
+                      setSelectedCategory('All');
                       setSelectedMood('All');
                     }}
                     className="text-zinc-200 hover:text-white underline underline-offset-4 cursor-pointer"
@@ -492,35 +579,71 @@ export const ShowcasePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Interactive Mood Filter Tabs */}
-          {moods.length > 1 && (
+          {/* Primary Category Filter Switcher (Mood / Genre / Activities) */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div
               role="tablist"
-              aria-label="Filter playlists by mood"
-              className="flex items-center gap-1.5 overflow-x-auto pb-1"
+              aria-label="Filter playlists by category"
+              className="inline-flex items-center gap-1 p-1 rounded-xl border border-zinc-800/90 bg-[#0D0D10] overflow-x-auto max-w-full"
             >
-              {moods.map((mood) => {
-                const isActive = selectedMood === mood;
+              {categories.map((cat) => {
+                const isActive = selectedCategory === cat.name;
                 return (
                   <button
-                    key={mood}
+                    key={cat.name}
                     role="tab"
                     type="button"
                     aria-selected={isActive}
-                    onClick={() => setSelectedMood(mood)}
+                    onClick={() => handleSelectCategory(cat.name)}
                     style={isActive ? { backgroundColor: accent, color: accentText } : undefined}
-                    className={`px-4 py-2 min-h-[40px] rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                    className={`inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                       isActive
                         ? 'font-semibold'
-                        : 'bg-[#111113] border border-zinc-800/90 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700'
+                        : 'font-medium text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900/70'
                     }`}
                   >
-                    {mood}
+                    <span>{cat.name}</span>
+                    <span
+                      className={`text-[11px] font-mono-tabular ${
+                        isActive ? 'opacity-80' : 'text-zinc-500'
+                      }`}
+                    >
+                      {cat.count}
+                    </span>
                   </button>
                 );
               })}
             </div>
-          )}
+
+            {/* Secondary Sub-Filter Tabs within Active Category */}
+            {moods.length > 2 && (
+              <div
+                role="tablist"
+                aria-label="Refine playlists by tag"
+                className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0"
+              >
+                {moods.map((mood) => {
+                  const isActive = selectedMood === mood;
+                  return (
+                    <button
+                      key={mood}
+                      role="tab"
+                      type="button"
+                      aria-selected={isActive}
+                      onClick={() => setSelectedMood(mood)}
+                      className={`px-3.5 py-2 min-h-[40px] rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                        isActive
+                          ? 'bg-zinc-800 border border-zinc-600 text-white'
+                          : 'bg-[#111113] border border-zinc-800/90 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700'
+                      }`}
+                    >
+                      {mood === 'All' ? 'All Tags' : mood}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
 
           {/* Playlist Bento / Uniform Grid */}
           {filteredPlaylists.length === 0 ? (
@@ -529,11 +652,12 @@ export const ShowcasePage: React.FC = () => {
                 No playlists match this filter
               </p>
               <p className="text-sm text-zinc-400">
-                Try clearing your search term or switching back to all moods.
+                Try switching back to All categories or clearing your search term.
               </p>
               <button
                 type="button"
                 onClick={() => {
+                  setSelectedCategory('All');
                   setSelectedMood('All');
                   setSearchQuery('');
                 }}
@@ -576,6 +700,8 @@ export const ShowcasePage: React.FC = () => {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                       <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between gap-3 text-xs text-zinc-300">
                         <div className="flex items-center gap-2 truncate">
+                          <span>{resolvePlaylistCategory(playlist)}</span>
+                          <span aria-hidden="true">·</span>
                           <span>{playlist.mood}</span>
                           <span aria-hidden="true">·</span>
                           <span className="font-mono-tabular">{playlist.year}</span>
@@ -634,6 +760,20 @@ export const ShowcasePage: React.FC = () => {
                           <span>Spotify</span>
                           <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
                         </a>
+
+                        <button
+                          type="button"
+                          onClick={() => handleCopyPlaylistLink(playlist)}
+                          aria-label={`Copy Spotify link for ${playlist.title}`}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-800 bg-zinc-900/60 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                        >
+                          {copiedPlaylistId === playlist.id ? (
+                            <Check className="w-3.5 h-3.5 shrink-0" style={{ color: accent }} />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                          )}
+                          <span>{copiedPlaylistId === playlist.id ? 'Copied' : 'Copy Link'}</span>
+                        </button>
 
                         {playlist.customButtons.map((cbtn) => (
                           <a

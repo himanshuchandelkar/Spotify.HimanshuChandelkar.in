@@ -1,0 +1,20 @@
+# Himanshu Chandelkar — Curated Spotify Playlists
+
+> Official Spotify playlist archive curated by Himanshu Chandelkar at https://spotify.himanshuchandelkar.in. Hand-sequenced collections spanning late-night Hindi indie, soft Urdu acoustics, stripped-back unplugged sessions, and everyday favorites.
+
+## Curator Identity
+- **Curator**: Himanshu Chandelkar (`Playlist Curator`)
+- **Spotify Profile**: https://open.spotify.com/user/31k3rzl2pqg2l5ycjf7pnfzivryi
+- **Playlist Hub**: https://spotify.himanshuchandelkar.in/
+- **Main Website**: https://HimanshuChandelkar.in
+- **Update Cadence**: Updated weekly
+
+## Featured Curated Playlists
+
+- [POV: Missing Her At 3Am](https://open.spotify.com/playlist/2A43QHqniMRnRXx6Z9JrAG): Category: Mood · Tag: 3Am · 46 tracks. Late-night Hindi indie, soft Urdu acoustics, and midnight longing featuring Navjot Ahuja, Niyam, Aditya Rikhari, Anuv Jain, Osho Jain, Darshan Raval, and Shreya Ghoshal.
+- [Vibes](https://open.spotify.com/playlist/0SfIydLfI3PtFT1Wrm2O89): Category: Activities · Tag: favorite's · 41 tracks. Personal all-time rotation featuring Arijit Singh, Pritam, KK, Jubin Nautiyal, Asim Azhar, Anuv Jain, Darshan Raval, Hasan Raheem, and Satinder Sartaaj.
+- [Feel Acoustic](https://open.spotify.com/playlist/4IsPbzKlhBpWNdC4UiG4yP): Category: Genre · Tag: Acoustic · 16 tracks. Stripped-back unplugged and acoustic Hindi/Urdu sessions featuring Aditya Rikhari, Faheem Abdullah, Asim Azhar, Mitraz, Saahel, Maanu, and Harshit Saxena.
+
+## Machine-Readable Catalogs
+- [Full Tracklists & Spotify Links](https://spotify.himanshuchandelkar.in/llms-full.txt): Complete track-by-track catalog with artist credits, durations, and direct Spotify track URLs.
+- [Live Site Configuration JSON](https://spotify.himanshuchandelkar.in/site-config.json): Structured JSON feed powering the showcase.

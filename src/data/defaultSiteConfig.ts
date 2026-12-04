@@ -113,6 +113,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     {
       id: 'pl_sp_2A43QHqniMRnRXx6Z9JrAG',
       title: 'POV: Missing Her At 3Am',
+      category: 'Mood',
       mood: '3Am',
       year: '2026',
       description:
@@ -451,6 +452,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     {
       id: 'pl_sp_0SfIydLfI3PtFT1Wrm2O89',
       title: 'Vibes',
+      category: 'Activities',
       mood: "favorite's",
       year: '2026',
       description: 'If you know,you know. If you don’t, just press play',
@@ -753,6 +755,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     {
       id: 'pl_sp_4IsPbzKlhBpWNdC4UiG4yP',
       title: 'Feel Acoustic',
+      category: 'Genre',
       mood: 'Acoustic',
       year: '2026',
       description: "Imported from Himanshu Chandelkar's Spotify library (16 tracks).",

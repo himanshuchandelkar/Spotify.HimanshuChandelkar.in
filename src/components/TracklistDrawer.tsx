@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Check, Copy, ExternalLink, X } from 'lucide-reac
 import { useSite } from '../context/SiteContext';
 import { Playlist } from '../types/site';
 import { formatTotalDuration, getContrastTextColor, sanitizeExternalUrl } from '../utils/crypto';
+import { resolvePlaylistCategory } from '../utils/playlistCategory';
 import { IconGlyph } from './IconGlyph';
 import { PlaylistMoodRadar } from './PlaylistMoodRadar';
 import { ResilientImage } from './ResilientImage';
@@ -87,6 +88,8 @@ export const TracklistDrawer: React.FC<TracklistDrawerProps> = ({
         {/* Drawer Header */}
         <div className="px-6 py-4 border-b border-zinc-800/80 flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-2 text-xs text-zinc-400 font-medium truncate">
+            <span>{resolvePlaylistCategory(playlist)}</span>
+            <span aria-hidden="true">·</span>
             <span>{playlist.mood}</span>
             <span aria-hidden="true">·</span>
             <span className="font-mono-tabular">{playlist.year}</span>

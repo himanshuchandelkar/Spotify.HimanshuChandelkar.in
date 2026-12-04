@@ -35,6 +35,7 @@ import {
   isDataImageUrl,
   sanitizeFaviconUrl,
 } from '../utils/favicon';
+import { DEFAULT_PLAYLIST_CATEGORIES, resolvePlaylistCategory } from '../utils/playlistCategory';
 import { SpotifyUserProfile } from '../utils/spotifyPkce';
 import { IconGlyph } from './IconGlyph';
 import { ResilientImage } from './ResilientImage';
@@ -135,6 +136,7 @@ export const AdminStudioPage: React.FC = () => {
     const newPl: Playlist = {
       id,
       title: 'Untitled Collection',
+      category: 'Mood',
       mood: 'Late Night',
       year: String(new Date().getFullYear()),
       description: 'Describe the sound, texture, and setting for this playlist.',
@@ -645,7 +647,7 @@ export const AdminStudioPage: React.FC = () => {
                         >
                           <p className="text-sm font-medium text-white truncate">{pl.title}</p>
                           <p className="text-xs text-zinc-400 truncate">
-                            {pl.mood} · {pl.tracks.length} tracks
+                            {resolvePlaylistCategory(pl)} · {pl.mood} · {pl.tracks.length} tracks
                             {!pl.visible ? ' · Hidden' : ''}
                           </p>
                         </button>
@@ -778,7 +780,26 @@ export const AdminStudioPage: React.FC = () => {
 
                       <div>
                         <label className="block text-xs text-zinc-400 mb-1.5">
-                          Mood / Filter Category
+                          Category (Filter Group)
+                        </label>
+                        <select
+                          value={resolvePlaylistCategory(selectedPlaylist)}
+                          onChange={(e) =>
+                            updateSelectedPlaylist((pl) => ({ ...pl, category: e.target.value }))
+                          }
+                          className="w-full h-11 px-3 rounded-lg border border-zinc-800 bg-[#0A0A0D] text-sm text-white focus:outline-none focus:border-zinc-500"
+                        >
+                          {DEFAULT_PLAYLIST_CATEGORIES.map((cat) => (
+                            <option key={cat} value={cat}>
+                              {cat}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs text-zinc-400 mb-1.5">
+                          Tag / Chapter Label
                         </label>
                         <input
                           type="text"
@@ -790,7 +811,7 @@ export const AdminStudioPage: React.FC = () => {
                         />
                       </div>
 
-                      <div>
+                      <div className="sm:col-span-2">
                         <label className="block text-xs text-zinc-400 mb-1.5">Year</label>
                         <input
                           type="text"

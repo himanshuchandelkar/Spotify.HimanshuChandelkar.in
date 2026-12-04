@@ -48,6 +48,7 @@ export interface PlaylistButton {
 export interface Playlist {
   id: string;
   title: string;
+  category?: string;
   mood: string;
   year: string;
   description: string;

@@ -3,6 +3,7 @@ import { DEFAULT_SITE_CONFIG } from '../data/defaultSiteConfig';
 import { AdminAuthRecord, SiteConfig } from '../types/site';
 import { sha256Hex } from '../utils/crypto';
 import { DEFAULT_FAVICON_URL, detectFaviconMime, sanitizeFaviconUrl } from '../utils/favicon';
+import { syncDocumentSeo } from '../utils/seo';
 
 const SITE_STORAGE_KEY = 'smd_site_config_v1';
 const AUTH_STORAGE_KEY = 'smd_admin_auth_v1';
@@ -139,9 +140,13 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
       });
   }, []);
 
-  // Sync browser document title, CSS accent variable, and dynamic favicon
+  // Sync SEO meta tags, canonical URL, OpenGraph, Twitter Cards, and Schema.org JSON-LD
   useEffect(() => {
-    document.title = `${config.brand.domainName} — Curated Playlists`;
+    syncDocumentSeo(config, route);
+  }, [config, route]);
+
+  // Sync CSS accent variable and dynamic favicon
+  useEffect(() => {
     document.documentElement.style.setProperty('--accent-color', config.theme.accentColor || '#1DB954');
 
     const resolvedFavicon = sanitizeFaviconUrl(config.theme.faviconUrl);
@@ -166,7 +171,7 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     syncIconLink('icon');
     syncIconLink('apple-touch-icon');
-  }, [config.brand.domainName, config.theme.accentColor, config.theme.faviconUrl]);
+  }, [config.theme.accentColor, config.theme.faviconUrl]);
 
   // Listen to browser back/forward navigation
   useEffect(() => {
