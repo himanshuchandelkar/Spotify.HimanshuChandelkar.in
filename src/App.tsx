@@ -8,6 +8,7 @@ import { AdminLoginPage } from './components/AdminLoginPage';
 import { AdminStudioPage } from './components/AdminStudioPage';
 import { PlaylistDetailPage } from './components/PlaylistDetailPage';
 import { PlaylistsIndexPage } from './components/PlaylistsIndexPage';
+import { ProfilePage } from './components/ProfilePage';
 import { ShowcasePage } from './components/ShowcasePage';
 import { ToastContainer } from './components/ToastContainer';
 import { SiteProvider, useSite } from './context/SiteContext';
@@ -21,6 +22,8 @@ const AppRouter: React.FC = () => {
         <AdminLoginPage />
       ) : parsedRoute.page === 'admin' ? (
         <AdminStudioPage />
+      ) : parsedRoute.page === 'profile' ? (
+        <ProfilePage />
       ) : parsedRoute.page === 'playlists' ? (
         <PlaylistsIndexPage />
       ) : parsedRoute.page === 'playlist_detail' && parsedRoute.slug ? (

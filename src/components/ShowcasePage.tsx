@@ -862,11 +862,24 @@ export const ShowcasePage: React.FC = () => {
                 </div>
 
                 <div id="connect" className="pt-4 border-t border-zinc-800/80 space-y-3">
-                  <div>
-                    <h3 className="font-display text-base font-semibold text-white">
-                      {curator.connectHeading}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-zinc-400">{curator.connectSubtext}</p>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h3 className="font-display text-base font-semibold text-white">
+                        {curator.connectHeading}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-zinc-400">{curator.connectSubtext}</p>
+                    </div>
+                    <a
+                      href="/about"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigate('/about');
+                      }}
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <span>View Full Profile</span>
+                      <ArrowRight className="w-3.5 h-3.5" style={{ color: accent }} />
+                    </a>
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
                     {curator.socialButtons.map(renderClickableButton)}

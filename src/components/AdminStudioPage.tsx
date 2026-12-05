@@ -1805,6 +1805,138 @@ export const AdminStudioPage: React.FC = () => {
                 </div>
               </div>
             </div>
+
+            <div className="rounded-2xl border border-zinc-800 bg-[#111113] p-5 sm:p-6 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800/80 pb-4">
+                <div>
+                  <h2 className="font-display text-lg font-semibold text-white">
+                    About Profile Page (/about)
+                  </h2>
+                  <p className="text-xs text-zinc-400">
+                    Manage your short profile tagline, location, direct email, and social links (Instagram &amp; LinkedIn).
+                  </p>
+                </div>
+                <a
+                  href="/about"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (isDirty) {
+                      showToast('Save changes first to preview updated profile', 'info');
+                      return;
+                    }
+                    navigate('/about');
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs font-medium text-zinc-200 hover:text-white whitespace-nowrap shrink-0"
+                >
+                  <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
+                  <span>View /about</span>
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs text-zinc-400 mb-1.5">Short Tagline</label>
+                  <input
+                    type="text"
+                    value={draft.curator.profileTagline || ''}
+                    onChange={(e) =>
+                      setDraft((prev) => ({
+                        ...prev,
+                        curator: { ...prev.curator, profileTagline: e.target.value },
+                      }))
+                    }
+                    placeholder="Student"
+                    className="w-full h-11 px-3.5 rounded-lg border border-zinc-800 bg-[#0A0A0D] text-sm text-white placeholder:text-zinc-600"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs text-zinc-400 mb-1.5">Location</label>
+                  <input
+                    type="text"
+                    value={draft.curator.location || ''}
+                    onChange={(e) =>
+                      setDraft((prev) => ({
+                        ...prev,
+                        curator: { ...prev.curator, location: e.target.value },
+                      }))
+                    }
+                    placeholder="Betul, Madhya Pradesh, India"
+                    className="w-full h-11 px-3.5 rounded-lg border border-zinc-800 bg-[#0A0A0D] text-sm text-white placeholder:text-zinc-600"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs text-zinc-400 mb-1.5">
+                    Direct Contact Email
+                  </label>
+                  <input
+                    type="email"
+                    value={draft.curator.contactEmail || ''}
+                    onChange={(e) =>
+                      setDraft((prev) => ({
+                        ...prev,
+                        curator: { ...prev.curator, contactEmail: e.target.value },
+                      }))
+                    }
+                    placeholder="Direct@Himanshuchandelkar.in"
+                    className="w-full h-11 px-3.5 rounded-lg border border-zinc-800 bg-[#0A0A0D] text-sm text-white placeholder:text-zinc-600"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs text-zinc-400 mb-1.5">Main Website URL</label>
+                  <input
+                    type="url"
+                    value={draft.curator.websiteUrl || ''}
+                    onChange={(e) =>
+                      setDraft((prev) => ({
+                        ...prev,
+                        curator: { ...prev.curator, websiteUrl: e.target.value },
+                      }))
+                    }
+                    placeholder="https://himanshuchandelkar.in"
+                    className="w-full h-11 px-3.5 rounded-lg border border-zinc-800 bg-[#0A0A0D] text-sm text-white placeholder:text-zinc-600"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs text-zinc-400 mb-1.5">
+                    Instagram Profile URL
+                  </label>
+                  <input
+                    type="url"
+                    value={draft.curator.instagramUrl || ''}
+                    onChange={(e) =>
+                      setDraft((prev) => ({
+                        ...prev,
+                        curator: { ...prev.curator, instagramUrl: e.target.value },
+                      }))
+                    }
+                    placeholder="https://instagram.com/yourhandle"
+                    className="w-full h-11 px-3.5 rounded-lg border border-zinc-800 bg-[#0A0A0D] text-sm text-white placeholder:text-zinc-600"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs text-zinc-400 mb-1.5">
+                    LinkedIn Profile URL
+                  </label>
+                  <input
+                    type="url"
+                    value={draft.curator.linkedinUrl || ''}
+                    onChange={(e) =>
+                      setDraft((prev) => ({
+                        ...prev,
+                        curator: { ...prev.curator, linkedinUrl: e.target.value },
+                      }))
+                    }
+                    placeholder="https://linkedin.com/in/yourhandle"
+                    className="w-full h-11 px-3.5 rounded-lg border border-zinc-800 bg-[#0A0A0D] text-sm text-white placeholder:text-zinc-600"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         )}
 

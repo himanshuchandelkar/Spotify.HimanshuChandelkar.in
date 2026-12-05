@@ -17,6 +17,7 @@ export const ShowcaseHeader: React.FC<ShowcaseHeaderProps> = () => {
   const isHome = parsedRoute.page === 'home';
   const isPlaylistsArea =
     parsedRoute.page === 'playlists' || parsedRoute.page === 'playlist_detail';
+  const isProfile = parsedRoute.page === 'profile';
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     e.preventDefault();
@@ -49,7 +50,7 @@ export const ShowcaseHeader: React.FC<ShowcaseHeaderProps> = () => {
           <a
             href="/"
             onClick={(e) => handleNavClick(e, '/')}
-            className={`hidden md:inline hover:text-zinc-100 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 rounded-sm ${
+            className={`hidden sm:inline hover:text-zinc-100 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 rounded-sm ${
               isHome ? 'text-white underline underline-offset-8 decoration-zinc-500' : ''
             }`}
           >
@@ -64,24 +65,15 @@ export const ShowcaseHeader: React.FC<ShowcaseHeaderProps> = () => {
           >
             Playlists
           </a>
-          {theme.showCuratorSection && (
-            <>
-              <a
-                href="/#curator"
-                onClick={(e) => handleNavClick(e, '/#curator')}
-                className="hidden md:inline hover:text-zinc-100 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 rounded-sm"
-              >
-                Curator
-              </a>
-              <a
-                href="/#connect"
-                onClick={(e) => handleNavClick(e, '/#connect')}
-                className="hidden md:inline hover:text-zinc-100 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 rounded-sm"
-              >
-                Connect
-              </a>
-            </>
-          )}
+          <a
+            href="/about"
+            onClick={(e) => handleNavClick(e, '/about')}
+            className={`hover:text-zinc-100 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 rounded-sm ${
+              isProfile ? 'text-white underline underline-offset-8 decoration-zinc-500' : ''
+            }`}
+          >
+            Profile
+          </a>
         </nav>
 
         {/* Zone 3: 1 primary CTA button */}

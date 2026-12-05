@@ -102,6 +102,9 @@ function buildCuratorEntity(config: SiteConfig, origin: string) {
     new Set(
       [
         config.brand.spotifyProfileUrl,
+        config.curator.websiteUrl || '',
+        config.curator.instagramUrl || '',
+        config.curator.linkedinUrl || '',
         ...config.curator.socialButtons
           .filter((b) => b.visible && b.actionType === 'link')
           .map((b) => b.url),
@@ -119,10 +122,19 @@ function buildCuratorEntity(config: SiteConfig, origin: string) {
     '@id': curatorId,
     name: config.brand.curatorName,
     alternateName: config.brand.spotifyHandle,
-    jobTitle: config.brand.curatorRole || 'Playlist Curator',
+    jobTitle: config.curator.profileTagline || config.brand.curatorRole || 'Playlist Curator',
     description: config.curator.bio,
     image: config.brand.curatorAvatarUrl || undefined,
-    url: origin,
+    url: `${origin}/about`,
+    ...(config.curator.contactEmail ? { email: `mailto:${config.curator.contactEmail}` } : {}),
+    ...(config.curator.location
+      ? {
+          homeLocation: {
+            '@type': 'Place',
+            name: config.curator.location,
+          },
+        }
+      : {}),
     sameAs: sameAsLinks,
     knowsAbout: Array.from(
       new Set([
@@ -312,6 +324,35 @@ function buildPlaylistDetailGraph(
   };
 }
 
+function buildAboutProfileGraph(config: SiteConfig, canonicalUrl: string) {
+  const origin = getAbsoluteSiteOrigin(config);
+  const curatorId = `${origin}/#curator`;
+  const websiteId = `${origin}/#website`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ProfilePage',
+        '@id': `${canonicalUrl}#aboutprofile`,
+        url: canonicalUrl,
+        name: `About ${config.brand.curatorName} – Profile & Playlists`,
+        description: config.curator.bio,
+        isPartOf: { '@id': websiteId },
+        mainEntity: { '@id': curatorId },
+      },
+      buildCuratorEntity(config, origin),
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+          { '@type': 'ListItem', position: 2, name: 'Profile', item: canonicalUrl },
+        ],
+      },
+    ],
+  };
+}
+
 function upsertMeta(selector: string, attrs: Record<string, string>, content: string) {
   if (!content) return;
   let el = document.head.querySelector<HTMLMetaElement>(selector);
@@ -340,6 +381,8 @@ export function syncDocumentSeo(config: SiteConfig, route: string) {
 
   const cleanRoute = route.replace(/\/+$/, '') || '/';
   const isAdminRoute = cleanRoute === '/admin' || cleanRoute === '/adminlogin';
+  const isProfileRoute =
+    cleanRoute === '/about' || cleanRoute === '/profile' || cleanRoute === '/curator';
   const isPlaylistsIndex = cleanRoute === '/playlist' || cleanRoute === '/playlists';
   const isPlaylistDetail = cleanRoute.startsWith('/playlist/');
 
@@ -351,6 +394,7 @@ export function syncDocumentSeo(config: SiteConfig, route: string) {
 
   let title = buildSeoTitle(config);
   let description = buildSeoDescription(config);
+  let ogType = 'website';
   let robotsDirective =
     'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
   let socialImage =
@@ -360,6 +404,18 @@ export function syncDocumentSeo(config: SiteConfig, route: string) {
   if (isAdminRoute) {
     title = `Admin Studio – ${config.brand.domainName}`;
     robotsDirective = 'noindex, nofollow';
+  } else if (isProfileRoute) {
+    title = `About ${config.brand.curatorName} – Profile & Playlists`;
+    ogType = 'profile';
+    const identity = [config.curator.profileTagline, config.curator.location]
+      .filter(Boolean)
+      .join(' · ');
+    const rawDesc = `${config.brand.curatorName}${identity ? ` (${identity})` : ''} — ${config.curator.bio}`;
+    description = rawDesc.length > 160 ? `${rawDesc.slice(0, 157).trimEnd()}...` : rawDesc;
+    if (config.brand.curatorAvatarUrl) {
+      socialImage = config.brand.curatorAvatarUrl;
+      socialImageAlt = `${config.brand.curatorName} — Curator portrait`;
+    }
   } else if (isPlaylistsIndex) {
     title = `All Playlists – ${config.brand.curatorName}`;
     const summary = `Browse all ${visiblePlaylists.length} curated Spotify playlists by ${config.brand.curatorName}. Filter by Mood, Genre, or Activities and inspect every tracklist.`;
@@ -390,7 +446,7 @@ export function syncDocumentSeo(config: SiteConfig, route: string) {
   upsertCanonical(canonicalUrl);
 
   // OpenGraph tags
-  upsertMeta('meta[property="og:type"]', { property: 'og:type' }, 'website');
+  upsertMeta('meta[property="og:type"]', { property: 'og:type' }, ogType);
   upsertMeta('meta[property="og:site_name"]', { property: 'og:site_name' }, config.brand.domainName);
   upsertMeta('meta[property="og:url"]', { property: 'og:url' }, canonicalUrl);
   upsertMeta('meta[property="og:title"]', { property: 'og:title' }, title);
@@ -423,7 +479,9 @@ export function syncDocumentSeo(config: SiteConfig, route: string) {
     document.head.appendChild(jsonLdScript);
   }
 
-  const graphPayload = isPlaylistsIndex
+  const graphPayload = isProfileRoute
+    ? buildAboutProfileGraph(config, canonicalUrl)
+    : isPlaylistsIndex
     ? buildPlaylistsIndexGraph(config, canonicalUrl)
     : matchedPlaylist
     ? buildPlaylistDetailGraph(config, matchedPlaylist, canonicalUrl)

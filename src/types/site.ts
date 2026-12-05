@@ -96,6 +96,12 @@ export interface CuratorSectionConfig {
   connectHeading: string;
   connectSubtext: string;
   socialButtons: ActionButton[];
+  profileTagline?: string;
+  location?: string;
+  contactEmail?: string;
+  websiteUrl?: string;
+  instagramUrl?: string;
+  linkedinUrl?: string;
 }
 
 export interface ThemeConfig {

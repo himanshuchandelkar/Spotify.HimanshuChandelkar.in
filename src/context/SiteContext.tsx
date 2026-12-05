@@ -15,7 +15,7 @@ const DEFAULT_PASSWD = 'spotify123';
 export type AppRoute = string;
 
 export interface ParsedRoute {
-  page: 'home' | 'playlists' | 'playlist_detail' | 'adminlogin' | 'admin';
+  page: 'home' | 'playlists' | 'playlist_detail' | 'profile' | 'adminlogin' | 'admin';
   slug?: string;
 }
 
@@ -23,6 +23,9 @@ export function parseAppRoute(pathname: string): ParsedRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/adminlogin') return { page: 'adminlogin' };
   if (clean === '/admin') return { page: 'admin' };
+  if (clean === '/about' || clean === '/profile' || clean === '/curator') {
+    return { page: 'profile' };
+  }
   if (clean === '/playlist' || clean === '/playlists') return { page: 'playlists' };
   if (clean.startsWith('/playlist/')) {
     const slug = clean.slice('/playlist/'.length).trim();
@@ -72,6 +75,7 @@ function normalizeRoute(pathname: string): AppRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/adminlogin') return '/adminlogin';
   if (clean === '/admin') return '/admin';
+  if (clean === '/about' || clean === '/profile' || clean === '/curator') return '/about';
   if (clean === '/playlist' || clean === '/playlists') return '/playlist';
   if (clean.startsWith('/playlist/')) {
     const slug = clean.slice('/playlist/'.length).trim();

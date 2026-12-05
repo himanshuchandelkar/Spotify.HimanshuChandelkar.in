@@ -75,8 +75,14 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     heading: 'HimanshuChandelkar.in',
     quote: '“A good playlist feels like a midnight radio broadcast from a room you never want to leave.”',
     bio: 'Instead of letting algorithms flatten every listening session into the same predictable cycle, each collection here follows an arc—opening with texture, building momentum in the middle third, and settling gently by the closing track.',
-    connectHeading: 'Direct Links & Listening Channels',
-    connectSubtext: 'Jump straight into the Spotify profile, request a mood edition, or share this hub.',
+    connectHeading: 'Connect & Direct Links',
+    connectSubtext: 'Reach out directly via email or follow along on Spotify, Instagram, and LinkedIn.',
+    profileTagline: 'Student',
+    location: 'Betul, Madhya Pradesh, India',
+    contactEmail: 'Direct@Himanshuchandelkar.in',
+    websiteUrl: 'https://himanshuchandelkar.in',
+    instagramUrl: 'https://www.instagram.com/',
+    linkedinUrl: 'https://www.linkedin.com/',
     socialButtons: [
       {
         id: 'btn_soc_spotify',
