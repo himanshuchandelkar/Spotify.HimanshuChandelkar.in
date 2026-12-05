@@ -2,6 +2,7 @@ import { PRESET_ARTWORK } from '../data/defaultSiteConfig';
 import { Playlist, Track } from '../types/site';
 import { createId, sha256Hex } from './crypto';
 import { resolvePlaylistCategory } from './playlistCategory';
+import { slugifyPlaylistText } from './playlistSlug';
 
 const PKCE_STORAGE_KEY = 'smd_spotify_pkce_state_v1';
 const SPOTIFY_TOKEN_KEY = 'smd_spotify_token_v1';
@@ -296,6 +297,7 @@ export function mapSpotifySummaryToPlaylist(
   return {
     id: `pl_sp_${summary.id}`,
     title: summary.name,
+    slug: slugifyPlaylistText(summary.name),
     category: resolvePlaylistCategory({ title: summary.name, mood: moodLabel }),
     mood: moodLabel,
     year: String(new Date().getFullYear()),

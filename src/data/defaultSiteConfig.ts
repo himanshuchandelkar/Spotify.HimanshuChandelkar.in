@@ -19,6 +19,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   version: 1,
   brand: {
     domainName: 'spotify.HimanshuChandelkar.in',
+    logoUrl: '',
     curatorName: 'Himanshu Chandelkar',
     curatorRole: 'Playlist Curator',
     spotifyHandle: '@31k3rzl2pqg2l5ycjf7pnfzivryi',

@@ -1,6 +1,7 @@
 import { Playlist, SiteConfig } from '../types/site';
 import { sanitizeExternalUrl } from './crypto';
 import { resolvePlaylistCategory } from './playlistCategory';
+import { findPlaylistBySlug, getPlaylistPath } from './playlistSlug';
 
 const JSON_LD_SCRIPT_ID = 'structured-data-jsonld';
 
@@ -52,18 +53,26 @@ function getAbsoluteSiteOrigin(config: SiteConfig): string {
   return `https://${cleanDomain}`;
 }
 
-function buildPlaylistSchema(playlist: Playlist, curatorId: string) {
+function buildPlaylistSchema(
+  playlist: Playlist,
+  curatorId: string,
+  origin: string,
+  allVisible: Playlist[]
+) {
   const category = resolvePlaylistCategory(playlist);
   const genres = Array.from(
     new Set([category, playlist.mood].map((v) => v?.trim()).filter(Boolean))
   );
+  const pageUrl = `${origin}${getPlaylistPath(playlist, allVisible)}`;
+  const spotifyUrl = sanitizeExternalUrl(playlist.spotifyUrl);
 
   return {
     '@type': 'MusicPlaylist',
-    '@id': `${sanitizeExternalUrl(playlist.spotifyUrl)}`,
+    '@id': `${pageUrl}#playlist`,
     name: playlist.title,
     description: playlist.description,
-    url: sanitizeExternalUrl(playlist.spotifyUrl),
+    url: pageUrl,
+    sameAs: spotifyUrl.startsWith('http') ? spotifyUrl : undefined,
     image: playlist.coverUrl || undefined,
     numTracks: playlist.tracks.length,
     genre: genres,
@@ -85,12 +94,9 @@ function buildPlaylistSchema(playlist: Playlist, curatorId: string) {
   };
 }
 
-export function buildStructuredDataGraph(config: SiteConfig, canonicalUrl: string) {
-  const origin = getAbsoluteSiteOrigin(config);
+function buildCuratorEntity(config: SiteConfig, origin: string) {
   const visiblePlaylists = config.playlists.filter((p) => p.visible);
   const curatorId = `${origin}/#curator`;
-  const websiteId = `${origin}/#website`;
-  const playlistListId = `${origin}/#playlists`;
 
   const sameAsLinks = Array.from(
     new Set(
@@ -107,6 +113,35 @@ export function buildStructuredDataGraph(config: SiteConfig, canonicalUrl: strin
         .filter((url) => url.startsWith('http://') || url.startsWith('https://'))
     )
   );
+
+  return {
+    '@type': 'Person',
+    '@id': curatorId,
+    name: config.brand.curatorName,
+    alternateName: config.brand.spotifyHandle,
+    jobTitle: config.brand.curatorRole || 'Playlist Curator',
+    description: config.curator.bio,
+    image: config.brand.curatorAvatarUrl || undefined,
+    url: origin,
+    sameAs: sameAsLinks,
+    knowsAbout: Array.from(
+      new Set([
+        'Spotify Playlist Curation',
+        'Hindi Indie Music',
+        'Acoustic Music',
+        ...visiblePlaylists.map((p) => p.mood).filter(Boolean),
+        ...visiblePlaylists.map((p) => resolvePlaylistCategory(p)),
+      ])
+    ),
+  };
+}
+
+export function buildStructuredDataGraph(config: SiteConfig, canonicalUrl: string) {
+  const origin = getAbsoluteSiteOrigin(config);
+  const visiblePlaylists = config.playlists.filter((p) => p.visible);
+  const curatorId = `${origin}/#curator`;
+  const websiteId = `${origin}/#website`;
+  const playlistListId = `${origin}/#playlists`;
 
   const featuredPlaylist =
     visiblePlaylists.find((p) => p.featured) || visiblePlaylists[0] || null;
@@ -190,26 +225,7 @@ export function buildStructuredDataGraph(config: SiteConfig, canonicalUrl: strin
         mainEntity: { '@id': curatorId },
         hasPart: { '@id': playlistListId },
       },
-      {
-        '@type': 'Person',
-        '@id': curatorId,
-        name: config.brand.curatorName,
-        alternateName: config.brand.spotifyHandle,
-        jobTitle: config.brand.curatorRole || 'Playlist Curator',
-        description: config.curator.bio,
-        image: config.brand.curatorAvatarUrl || undefined,
-        url: origin,
-        sameAs: sameAsLinks,
-        knowsAbout: Array.from(
-          new Set([
-            'Spotify Playlist Curation',
-            'Hindi Indie Music',
-            'Acoustic Music',
-            ...visiblePlaylists.map((p) => p.mood).filter(Boolean),
-            ...visiblePlaylists.map((p) => resolvePlaylistCategory(p)),
-          ])
-        ),
-      },
+      buildCuratorEntity(config, origin),
       {
         '@type': 'ItemList',
         '@id': playlistListId,
@@ -218,13 +234,79 @@ export function buildStructuredDataGraph(config: SiteConfig, canonicalUrl: strin
         itemListElement: visiblePlaylists.map((pl, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
-          item: buildPlaylistSchema(pl, curatorId),
+          item: buildPlaylistSchema(pl, curatorId, origin, visiblePlaylists),
         })),
       },
       {
         '@type': 'FAQPage',
         '@id': `${origin}/#faq`,
         mainEntity: faqItems,
+      },
+    ],
+  };
+}
+
+function buildPlaylistsIndexGraph(config: SiteConfig, canonicalUrl: string) {
+  const origin = getAbsoluteSiteOrigin(config);
+  const visiblePlaylists = config.playlists.filter((p) => p.visible);
+  const curatorId = `${origin}/#curator`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${canonicalUrl}#collection`,
+        url: canonicalUrl,
+        name: `All Playlists – ${config.brand.curatorName}`,
+        description: buildSeoDescription(config),
+        author: { '@id': curatorId },
+        mainEntity: { '@id': `${origin}/playlist#itemlist` },
+      },
+      buildCuratorEntity(config, origin),
+      {
+        '@type': 'ItemList',
+        '@id': `${origin}/playlist#itemlist`,
+        name: `All Spotify Playlists by ${config.brand.curatorName}`,
+        numberOfItems: visiblePlaylists.length,
+        itemListElement: visiblePlaylists.map((pl, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: buildPlaylistSchema(pl, curatorId, origin, visiblePlaylists),
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+          { '@type': 'ListItem', position: 2, name: 'Playlists', item: `${origin}/playlist` },
+        ],
+      },
+    ],
+  };
+}
+
+function buildPlaylistDetailGraph(
+  config: SiteConfig,
+  playlist: Playlist,
+  canonicalUrl: string
+) {
+  const origin = getAbsoluteSiteOrigin(config);
+  const visiblePlaylists = config.playlists.filter((p) => p.visible);
+  const curatorId = `${origin}/#curator`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildCuratorEntity(config, origin),
+      buildPlaylistSchema(playlist, curatorId, origin, visiblePlaylists),
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+          { '@type': 'ListItem', position: 2, name: 'Playlists', item: `${origin}/playlist` },
+          { '@type': 'ListItem', position: 3, name: playlist.title, item: canonicalUrl },
+        ],
       },
     ],
   };
@@ -253,32 +335,57 @@ function upsertCanonical(href: string) {
   link.href = href;
 }
 
-export function syncDocumentSeo(config: SiteConfig, route: '/' | '/adminlogin' | '/admin') {
+export function syncDocumentSeo(config: SiteConfig, route: string) {
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
 
-  const isAdminRoute = route === '/admin' || route === '/adminlogin';
-  const title = isAdminRoute
-    ? `Admin Studio – ${config.brand.domainName}`
-    : buildSeoTitle(config);
-  const description = buildSeoDescription(config);
-  const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+  const cleanRoute = route.replace(/\/+$/, '') || '/';
+  const isAdminRoute = cleanRoute === '/admin' || cleanRoute === '/adminlogin';
+  const isPlaylistsIndex = cleanRoute === '/playlist' || cleanRoute === '/playlists';
+  const isPlaylistDetail = cleanRoute.startsWith('/playlist/');
 
   const visiblePlaylists = config.playlists.filter((p) => p.visible);
   const featured = visiblePlaylists.find((p) => p.featured) || visiblePlaylists[0];
-  const socialImage =
+  const matchedPlaylist = isPlaylistDetail
+    ? findPlaylistBySlug(visiblePlaylists, cleanRoute.slice('/playlist/'.length))
+    : null;
+
+  let title = buildSeoTitle(config);
+  let description = buildSeoDescription(config);
+  let robotsDirective =
+    'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+  let socialImage =
     featured?.coverUrl || config.brand.curatorAvatarUrl || `${window.location.origin}/favicon.svg`;
+  let socialImageAlt = `${config.brand.curatorName} — ${featured?.title || config.brand.domainName}`;
+
+  if (isAdminRoute) {
+    title = `Admin Studio – ${config.brand.domainName}`;
+    robotsDirective = 'noindex, nofollow';
+  } else if (isPlaylistsIndex) {
+    title = `All Playlists – ${config.brand.curatorName}`;
+    const summary = `Browse all ${visiblePlaylists.length} curated Spotify playlists by ${config.brand.curatorName}. Filter by Mood, Genre, or Activities and inspect every tracklist.`;
+    description = summary.length > 160 ? `${summary.slice(0, 157).trimEnd()}...` : summary;
+  } else if (isPlaylistDetail) {
+    if (matchedPlaylist) {
+      title = `${matchedPlaylist.title} – ${config.brand.curatorName}`;
+      const rawDesc = `${matchedPlaylist.description} (${matchedPlaylist.tracks.length} tracks curated by ${config.brand.curatorName} on Spotify.)`;
+      description = rawDesc.length > 160 ? `${rawDesc.slice(0, 157).trimEnd()}...` : rawDesc;
+      if (matchedPlaylist.coverUrl) {
+        socialImage = matchedPlaylist.coverUrl;
+      }
+      socialImageAlt = `${matchedPlaylist.title} — Spotify playlist by ${config.brand.curatorName}`;
+    } else {
+      title = `Playlist Not Found – ${config.brand.curatorName}`;
+      robotsDirective = 'noindex, follow';
+    }
+  }
+
+  const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
 
   document.title = title;
 
   upsertMeta('meta[name="description"]', { name: 'description' }, description);
   upsertMeta('meta[name="author"]', { name: 'author' }, config.brand.curatorName);
-  upsertMeta(
-    'meta[name="robots"]',
-    { name: 'robots' },
-    isAdminRoute
-      ? 'noindex, nofollow'
-      : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
-  );
+  upsertMeta('meta[name="robots"]', { name: 'robots' }, robotsDirective);
 
   upsertCanonical(canonicalUrl);
 
@@ -290,11 +397,7 @@ export function syncDocumentSeo(config: SiteConfig, route: '/' | '/adminlogin' |
   upsertMeta('meta[property="og:description"]', { property: 'og:description' }, description);
   if (socialImage) {
     upsertMeta('meta[property="og:image"]', { property: 'og:image' }, socialImage);
-    upsertMeta(
-      'meta[property="og:image:alt"]',
-      { property: 'og:image:alt' },
-      `${config.brand.curatorName} — ${featured?.title || config.brand.domainName}`
-    );
+    upsertMeta('meta[property="og:image:alt"]', { property: 'og:image:alt' }, socialImageAlt);
   }
 
   // Twitter / X tags
@@ -303,16 +406,12 @@ export function syncDocumentSeo(config: SiteConfig, route: '/' | '/adminlogin' |
   upsertMeta('meta[name="twitter:description"]', { name: 'twitter:description' }, description);
   if (socialImage) {
     upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image' }, socialImage);
-    upsertMeta(
-      'meta[name="twitter:image:alt"]',
-      { name: 'twitter:image:alt' },
-      `${config.brand.curatorName} — ${featured?.title || config.brand.domainName}`
-    );
+    upsertMeta('meta[name="twitter:image:alt"]', { name: 'twitter:image:alt' }, socialImageAlt);
   }
 
   // Schema.org JSON-LD graph
   let jsonLdScript = document.getElementById(JSON_LD_SCRIPT_ID) as HTMLScriptElement | null;
-  if (isAdminRoute) {
+  if (isAdminRoute || (isPlaylistDetail && !matchedPlaylist)) {
     if (jsonLdScript) jsonLdScript.remove();
     return;
   }
@@ -323,5 +422,12 @@ export function syncDocumentSeo(config: SiteConfig, route: '/' | '/adminlogin' |
     jsonLdScript.type = 'application/ld+json';
     document.head.appendChild(jsonLdScript);
   }
-  jsonLdScript.textContent = JSON.stringify(buildStructuredDataGraph(config, canonicalUrl));
+
+  const graphPayload = isPlaylistsIndex
+    ? buildPlaylistsIndexGraph(config, canonicalUrl)
+    : matchedPlaylist
+    ? buildPlaylistDetailGraph(config, matchedPlaylist, canonicalUrl)
+    : buildStructuredDataGraph(config, canonicalUrl);
+
+  jsonLdScript.textContent = JSON.stringify(graphPayload);
 }

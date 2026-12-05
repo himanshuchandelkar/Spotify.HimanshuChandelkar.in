@@ -6,19 +6,25 @@
 import React from 'react';
 import { AdminLoginPage } from './components/AdminLoginPage';
 import { AdminStudioPage } from './components/AdminStudioPage';
+import { PlaylistDetailPage } from './components/PlaylistDetailPage';
+import { PlaylistsIndexPage } from './components/PlaylistsIndexPage';
 import { ShowcasePage } from './components/ShowcasePage';
 import { ToastContainer } from './components/ToastContainer';
 import { SiteProvider, useSite } from './context/SiteContext';
 
 const AppRouter: React.FC = () => {
-  const { route } = useSite();
+  const { parsedRoute } = useSite();
 
   return (
     <>
-      {route === '/adminlogin' ? (
+      {parsedRoute.page === 'adminlogin' ? (
         <AdminLoginPage />
-      ) : route === '/admin' ? (
+      ) : parsedRoute.page === 'admin' ? (
         <AdminStudioPage />
+      ) : parsedRoute.page === 'playlists' ? (
+        <PlaylistsIndexPage />
+      ) : parsedRoute.page === 'playlist_detail' && parsedRoute.slug ? (
+        <PlaylistDetailPage slug={parsedRoute.slug} />
       ) : (
         <ShowcasePage />
       )}

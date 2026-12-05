@@ -1,16 +1,17 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, ListMusic, Search, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Copy, ListMusic, Search, X } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { ActionButton, Playlist } from '../types/site';
 import { formatTotalDuration, getContrastTextColor, sanitizeExternalUrl } from '../utils/crypto';
 import { DEFAULT_PLAYLIST_CATEGORIES, resolvePlaylistCategory } from '../utils/playlistCategory';
+import { getPlaylistPath } from '../utils/playlistSlug';
 import { IconGlyph } from './IconGlyph';
 import { ResilientImage } from './ResilientImage';
 import { ShowcaseHeader } from './ShowcaseHeader';
 import { TracklistDrawer } from './TracklistDrawer';
 
 export const ShowcasePage: React.FC = () => {
-  const { config, showToast } = useSite();
+  const { config, navigate, showToast } = useSite();
   const { brand, hero, curator, theme, playlists } = config;
 
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -466,10 +467,22 @@ export const ShowcasePage: React.FC = () => {
                     </button>
 
                     <a
+                      href={getPlaylistPath(featuredPlaylist, visiblePlaylists)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigate(getPlaylistPath(featuredPlaylist, visiblePlaylists));
+                      }}
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[42px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                    >
+                      <span>Open Full Page</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                    </a>
+
+                    <a
                       href={sanitizeExternalUrl(featuredPlaylist.spotifyUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[42px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
                     >
                       <IconGlyph name="spotify" className="w-4 h-4 shrink-0" />
                       <span>Play</span>
@@ -556,7 +569,7 @@ export const ShowcasePage: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex items-center gap-3 text-xs text-zinc-400 font-mono-tabular shrink-0">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-400 font-mono-tabular shrink-0">
               <span>
                 Showing {filteredPlaylists.length} of {visiblePlaylists.length}
               </span>
@@ -576,6 +589,18 @@ export const ShowcasePage: React.FC = () => {
                   </button>
                 </>
               )}
+              <span aria-hidden="true">·</span>
+              <a
+                href="/playlist"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/playlist');
+                }}
+                className="inline-flex items-center gap-1 font-sans text-xs font-medium text-zinc-200 hover:text-white transition-colors"
+              >
+                <span>All Playlists</span>
+                <ArrowRight className="w-3.5 h-3.5" style={{ color: accent }} />
+              </a>
             </div>
           </div>
 
@@ -749,6 +774,18 @@ export const ShowcasePage: React.FC = () => {
                           <ListMusic className="w-4 h-4" />
                           <span>View Tracklist</span>
                         </button>
+
+                        <a
+                          href={getPlaylistPath(playlist, visiblePlaylists)}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            navigate(getPlaylistPath(playlist, visiblePlaylists));
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-800 bg-zinc-900/60 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                        >
+                          <span>Open Full Page</span>
+                          <ArrowRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                        </a>
 
                         <a
                           href={sanitizeExternalUrl(playlist.spotifyUrl)}

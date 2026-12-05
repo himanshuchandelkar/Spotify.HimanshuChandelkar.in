@@ -35,8 +35,11 @@ import {
   isDataImageUrl,
   sanitizeFaviconUrl,
 } from '../utils/favicon';
+import { describeLogoDataUri, encodeLogoFile, isLogoDataUrl } from '../utils/logo';
 import { DEFAULT_PLAYLIST_CATEGORIES, resolvePlaylistCategory } from '../utils/playlistCategory';
+import { getPlaylistPath, getPlaylistSlug, slugifyPlaylistText } from '../utils/playlistSlug';
 import { SpotifyUserProfile } from '../utils/spotifyPkce';
+import { BrandLogo } from './BrandLogo';
 import { IconGlyph } from './IconGlyph';
 import { ResilientImage } from './ResilientImage';
 import { SpotifyImportModal } from './SpotifyImportModal';
@@ -94,7 +97,9 @@ export const AdminStudioPage: React.FC = () => {
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const faviconFileInputRef = useRef<HTMLInputElement | null>(null);
+  const logoFileInputRef = useRef<HTMLInputElement | null>(null);
   const [faviconProcessing, setFaviconProcessing] = useState(false);
+  const [logoProcessing, setLogoProcessing] = useState(false);
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -135,6 +140,7 @@ export const AdminStudioPage: React.FC = () => {
     const id = createId('pl');
     const newPl: Playlist = {
       id,
+      slug: '',
       title: 'Untitled Collection',
       category: 'Mood',
       mood: 'Late Night',
@@ -163,10 +169,12 @@ export const AdminStudioPage: React.FC = () => {
 
   const handleDuplicatePlaylist = (pl: Playlist) => {
     const id = createId('pl');
+    const nextTitle = `${pl.title} (Copy)`;
     const copy: Playlist = {
       ...structuredClone(pl),
       id,
-      title: `${pl.title} (Copy)`,
+      slug: slugifyPlaylistText(nextTitle),
+      title: nextTitle,
       featured: false,
     };
     setDraft((prev) => ({ ...prev, playlists: [copy, ...prev.playlists] }));
@@ -238,6 +246,26 @@ export const AdminStudioPage: React.FC = () => {
     }
   };
 
+  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setLogoProcessing(true);
+    try {
+      const encoded = await encodeLogoFile(file);
+      setDraft((prev) => ({
+        ...prev,
+        brand: { ...prev.brand, logoUrl: encoded },
+      }));
+      showToast('Header logo uploaded — click Save Changes to apply', 'info');
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Could not process logo image.';
+      showToast(msg, 'error');
+    } finally {
+      setLogoProcessing(false);
+    }
+  };
+
   const handleAuthUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthStatus(null);
@@ -276,6 +304,7 @@ export const AdminStudioPage: React.FC = () => {
           prevItem
             ? {
                 ...pl,
+                slug: prevItem.slug || pl.slug,
                 featured: prevItem.featured,
                 visible: prevItem.visible,
                 customButtons: prevItem.customButtons,
@@ -778,6 +807,74 @@ export const AdminStudioPage: React.FC = () => {
                         />
                       </div>
 
+                      <div className="sm:col-span-2 space-y-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <label className="block text-xs text-zinc-400">
+                            Playlist Page URL Slug
+                          </label>
+                          <div className="flex items-center gap-3 text-[11px] font-mono-tabular">
+                            <span className="text-zinc-400 truncate max-w-[260px]">
+                              {getPlaylistPath(selectedPlaylist, draft.playlists)}
+                            </span>
+                            {selectedPlaylist.slug?.trim() && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  updateSelectedPlaylist((pl) => ({ ...pl, slug: '' }))
+                                }
+                                className="font-sans text-zinc-400 hover:text-white underline underline-offset-4 cursor-pointer"
+                              >
+                                Reset from title
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="flex-1 flex items-center rounded-lg border border-zinc-800 bg-[#0A0A0D] focus-within:border-zinc-500 overflow-hidden">
+                            <span className="pl-3.5 pr-1 text-xs font-mono-tabular text-zinc-500 select-none whitespace-nowrap">
+                              /playlist/
+                            </span>
+                            <input
+                              type="text"
+                              value={selectedPlaylist.slug || ''}
+                              onChange={(e) =>
+                                updateSelectedPlaylist((pl) => ({
+                                  ...pl,
+                                  slug: e.target.value,
+                                }))
+                              }
+                              onBlur={(e) => {
+                                const raw = e.target.value.trim();
+                                updateSelectedPlaylist((pl) => ({
+                                  ...pl,
+                                  slug: raw ? slugifyPlaylistText(raw) : '',
+                                }));
+                              }}
+                              placeholder={getPlaylistSlug(selectedPlaylist, draft.playlists)}
+                              className="w-full h-11 pr-3.5 bg-transparent text-sm font-mono-tabular text-white placeholder:text-zinc-600 focus:outline-none"
+                            />
+                          </div>
+                          <a
+                            href={getPlaylistPath(selectedPlaylist, config.playlists)}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              if (isDirty) {
+                                showToast('Save changes first to preview updated URL', 'info');
+                                return;
+                              }
+                              navigate(getPlaylistPath(selectedPlaylist, config.playlists));
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3.5 h-11 rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs font-medium text-zinc-200 hover:text-white whitespace-nowrap shrink-0"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
+                            <span>View Page</span>
+                          </a>
+                        </div>
+                        <p className="text-[11px] text-zinc-500">
+                          Leave blank to auto-generate a clean URL from the playlist title.
+                        </p>
+                      </div>
+
                       <div>
                         <label className="block text-xs text-zinc-400 mb-1.5">
                           Category (Filter Group)
@@ -1220,8 +1317,106 @@ export const AdminStudioPage: React.FC = () => {
                 Brand, Header & Footer
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="sm:col-span-2 pb-2 border-b border-zinc-800/80 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <label className="block text-xs text-zinc-400">
+                      Header Brand Logo (Replaces top-left domain text)
+                    </label>
+                    <span className="text-[11px] font-mono-tabular text-zinc-500">
+                      .svg · .png · .webp · .jpg
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div className="h-12 min-w-[76px] px-3.5 rounded-lg border border-zinc-800 bg-[#050505] flex items-center justify-center shrink-0">
+                      <BrandLogo
+                        logoUrl={draft.brand.logoUrl}
+                        accentColor={accent}
+                        alt={`${draft.brand.curatorName} logo preview`}
+                        className="h-8 w-auto max-w-[140px]"
+                      />
+                    </div>
+
+                    {isLogoDataUrl(draft.brand.logoUrl) ? (
+                      <div className="flex-1 min-w-[220px] h-11 px-3.5 rounded-lg border border-zinc-800 bg-[#0A0A0D] flex items-center justify-between gap-3">
+                        <span className="text-xs text-zinc-200 truncate">
+                          Uploaded logo embedded ({describeLogoDataUri(draft.brand.logoUrl || '')})
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setDraft((prev) => ({
+                              ...prev,
+                              brand: { ...prev.brand, logoUrl: '' },
+                            }))
+                          }
+                          className="text-[11px] text-zinc-400 hover:text-white whitespace-nowrap cursor-pointer"
+                        >
+                          Switch to URL
+                        </button>
+                      </div>
+                    ) : (
+                      <input
+                        type="text"
+                        value={draft.brand.logoUrl || ''}
+                        onChange={(e) =>
+                          setDraft((prev) => ({
+                            ...prev,
+                            brand: { ...prev.brand, logoUrl: e.target.value },
+                          }))
+                        }
+                        placeholder="Upload a logo image or paste a URL (empty uses default emblem)"
+                        className="flex-1 min-w-[220px] h-11 px-3.5 rounded-lg border border-zinc-800 bg-[#0A0A0D] text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-zinc-500"
+                      />
+                    )}
+
+                    <input
+                      ref={logoFileInputRef}
+                      type="file"
+                      accept=".svg,.png,.webp,.jpg,.jpeg,image/svg+xml,image/png,image/webp,image/jpeg"
+                      onChange={handleLogoUpload}
+                      className="hidden"
+                    />
+
+                    <button
+                      type="button"
+                      disabled={logoProcessing}
+                      onClick={() => logoFileInputRef.current?.click()}
+                      className="inline-flex items-center gap-1.5 px-3.5 h-11 rounded-lg border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-white whitespace-nowrap cursor-pointer disabled:opacity-50"
+                    >
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>
+                        {logoProcessing
+                          ? 'Processing...'
+                          : draft.brand.logoUrl?.trim()
+                          ? 'Replace Logo'
+                          : 'Upload Logo'}
+                      </span>
+                    </button>
+
+                    {draft.brand.logoUrl?.trim() && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setDraft((prev) => ({
+                            ...prev,
+                            brand: { ...prev.brand, logoUrl: '' },
+                          }))
+                        }
+                        className="inline-flex items-center gap-1.5 px-3 h-11 rounded-lg border border-zinc-800 hover:border-zinc-700 text-xs font-medium text-zinc-300 hover:text-white whitespace-nowrap cursor-pointer"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        <span>Use Default</span>
+                      </button>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-zinc-500">
+                    Shown in the top-left navigation bar across all pages. Leave blank to keep the built-in acoustic vinyl emblem.
+                  </p>
+                </div>
+
                 <div>
-                  <label className="block text-xs text-zinc-400 mb-1.5">Domain / Brand Wordmark</label>
+                  <label className="block text-xs text-zinc-400 mb-1.5">Site Domain / SEO Name</label>
                   <input
                     type="text"
                     value={draft.brand.domainName}

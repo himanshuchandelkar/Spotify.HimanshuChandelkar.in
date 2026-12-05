@@ -12,7 +12,30 @@ const SESSION_STORAGE_KEY = 'smd_admin_session_v1';
 const DEFAULT_USER_ID = 'admin';
 const DEFAULT_PASSWD = 'spotify123';
 
-export type AppRoute = '/' | '/adminlogin' | '/admin';
+export type AppRoute = string;
+
+export interface ParsedRoute {
+  page: 'home' | 'playlists' | 'playlist_detail' | 'adminlogin' | 'admin';
+  slug?: string;
+}
+
+export function parseAppRoute(pathname: string): ParsedRoute {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/adminlogin') return { page: 'adminlogin' };
+  if (clean === '/admin') return { page: 'admin' };
+  if (clean === '/playlist' || clean === '/playlists') return { page: 'playlists' };
+  if (clean.startsWith('/playlist/')) {
+    const slug = clean.slice('/playlist/'.length).trim();
+    if (slug) return { page: 'playlist_detail', slug };
+    return { page: 'playlists' };
+  }
+  if (clean.startsWith('/playlists/')) {
+    const slug = clean.slice('/playlists/'.length).trim();
+    if (slug) return { page: 'playlist_detail', slug };
+    return { page: 'playlists' };
+  }
+  return { page: 'home' };
+}
 
 export interface ToastMessage {
   id: string;
@@ -23,11 +46,12 @@ export interface ToastMessage {
 interface SiteContextValue {
   config: SiteConfig;
   route: AppRoute;
+  parsedRoute: ParsedRoute;
   isAuthenticated: boolean;
   isDefaultAuth: boolean;
   adminUserId: string;
   toasts: ToastMessage[];
-  navigate: (path: AppRoute) => void;
+  navigate: (path: string) => void;
   showToast: (text: string, tone?: ToastMessage['tone']) => void;
   updateConfig: (next: SiteConfig) => void;
   resetConfig: () => void;
@@ -48,6 +72,15 @@ function normalizeRoute(pathname: string): AppRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/adminlogin') return '/adminlogin';
   if (clean === '/admin') return '/admin';
+  if (clean === '/playlist' || clean === '/playlists') return '/playlist';
+  if (clean.startsWith('/playlist/')) {
+    const slug = clean.slice('/playlist/'.length).trim();
+    return slug ? `/playlist/${slug}` : '/playlist';
+  }
+  if (clean.startsWith('/playlists/')) {
+    const slug = clean.slice('/playlists/'.length).trim();
+    return slug ? `/playlist/${slug}` : '/playlist';
+  }
   return '/';
 }
 
@@ -190,13 +223,22 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }, 3200);
   }, []);
 
-  const navigate = useCallback((path: AppRoute) => {
-    const target = normalizeRoute(path);
-    if (window.location.pathname !== target) {
-      window.history.pushState({}, '', target);
+  const navigate = useCallback((path: string) => {
+    const [rawPathname, rawHash] = path.split('#');
+    const target = normalizeRoute(rawPathname || '/');
+    const nextUrl = rawHash ? `${target}#${rawHash}` : target;
+    if (window.location.pathname + window.location.hash !== nextUrl) {
+      window.history.pushState({}, '', nextUrl);
     }
     setRoute(target);
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+
+    if (rawHash) {
+      window.setTimeout(() => {
+        document.getElementById(rawHash)?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
   }, []);
 
   const updateConfig = useCallback((next: SiteConfig) => {
@@ -326,10 +368,13 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
     [showToast, storedAuth]
   );
 
+  const parsedRoute = useMemo(() => parseAppRoute(route), [route]);
+
   const value = useMemo<SiteContextValue>(
     () => ({
       config,
       route,
+      parsedRoute,
       isAuthenticated,
       isDefaultAuth: storedAuth === null,
       adminUserId: storedAuth?.userId ?? DEFAULT_USER_ID,
@@ -347,6 +392,7 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
     [
       config,
       route,
+      parsedRoute,
       isAuthenticated,
       storedAuth,
       toasts,

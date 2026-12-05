@@ -4,6 +4,7 @@ import { useSite } from '../context/SiteContext';
 import { Playlist } from '../types/site';
 import { formatTotalDuration, getContrastTextColor, sanitizeExternalUrl } from '../utils/crypto';
 import { resolvePlaylistCategory } from '../utils/playlistCategory';
+import { getPlaylistPath } from '../utils/playlistSlug';
 import { IconGlyph } from './IconGlyph';
 import { PlaylistMoodRadar } from './PlaylistMoodRadar';
 import { ResilientImage } from './ResilientImage';
@@ -21,7 +22,7 @@ export const TracklistDrawer: React.FC<TracklistDrawerProps> = ({
   onClose,
   onSelectPlaylist,
 }) => {
-  const { config, showToast } = useSite();
+  const { config, navigate, showToast } = useSite();
   const [copied, setCopied] = React.useState(false);
   const [hoveredTrackId, setHoveredTrackId] = React.useState<string | null>(null);
 
@@ -148,6 +149,19 @@ export const TracklistDrawer: React.FC<TracklistDrawerProps> = ({
             >
               <IconGlyph name="spotify" className="w-4 h-4" />
               <span>Open in Spotify</span>
+            </a>
+
+            <a
+              href={getPlaylistPath(playlist, playlists)}
+              onClick={(e) => {
+                e.preventDefault();
+                onClose();
+                navigate(getPlaylistPath(playlist, playlists));
+              }}
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-zinc-200 hover:text-white text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+            >
+              <span>Open Full Page</span>
+              <ArrowRight className="w-4 h-4 text-zinc-400 shrink-0" />
             </a>
 
             <button

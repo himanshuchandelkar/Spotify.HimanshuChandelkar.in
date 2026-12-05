@@ -48,6 +48,7 @@ export interface PlaylistButton {
 export interface Playlist {
   id: string;
   title: string;
+  slug?: string;
   category?: string;
   mood: string;
   year: string;
@@ -63,6 +64,7 @@ export interface Playlist {
 
 export interface BrandConfig {
   domainName: string;
+  logoUrl?: string;
   curatorName: string;
   curatorRole: string;
   spotifyHandle: string;
