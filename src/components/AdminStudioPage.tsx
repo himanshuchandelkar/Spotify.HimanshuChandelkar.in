@@ -8,8 +8,10 @@ import {
   ExternalLink,
   Eye,
   EyeOff,
+  Loader2,
   LogOut,
   Plus,
+  RefreshCw,
   RotateCcw,
   Save,
   Star,
@@ -38,7 +40,18 @@ import {
 import { describeLogoDataUri, encodeLogoFile, isLogoDataUrl } from '../utils/logo';
 import { DEFAULT_PLAYLIST_CATEGORIES, resolvePlaylistCategory } from '../utils/playlistCategory';
 import { getPlaylistPath, getPlaylistSlug, slugifyPlaylistText } from '../utils/playlistSlug';
-import { SpotifyUserProfile } from '../utils/spotifyPkce';
+import {
+  extractSpotifyPlaylistId,
+  fetchSpotifyPlaylistById,
+  formatSpotifySyncSummary,
+  getSavedSpotifyToken,
+  isSpotifyManagedImageUrl,
+  mergeSingleSpotifyPlaylist,
+  mergeSpotifyPlaylistsIntoExisting,
+  SpotifyAuthError,
+  SpotifyFetchedPlaylist,
+  SpotifyUserProfile,
+} from '../utils/spotifyPkce';
 import { BrandLogo } from './BrandLogo';
 import { IconGlyph } from './IconGlyph';
 import { ResilientImage } from './ResilientImage';
@@ -88,12 +101,21 @@ export const AdminStudioPage: React.FC = () => {
   );
   const [confirmReset, setConfirmReset] = useState(false);
   const [spotifyImportOpen, setSpotifyImportOpen] = useState(false);
+  const [syncingAll, setSyncingAll] = useState(false);
+  const [syncProgress, setSyncProgress] = useState<{ done: number; total: number } | null>(null);
+  const [syncingPlaylistId, setSyncingPlaylistId] = useState<string | null>(null);
+  const [pendingSyncIntent, setPendingSyncIntent] = useState<
+    null | { type: 'all' } | { type: 'single'; playlistId: string }
+  >(null);
 
   // Auth update form state
   const [currentPasswd, setCurrentPasswd] = useState('');
   const [newUserId, setNewUserId] = useState(adminUserId);
   const [newPasswd, setNewPasswd] = useState('');
   const [authStatus, setAuthStatus] = useState<{ ok: boolean; msg: string } | null>(null);
+
+  const draftRef = useRef<SiteConfig>(draft);
+  draftRef.current = draft;
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const faviconFileInputRef = useRef<HTMLInputElement | null>(null);
@@ -284,41 +306,214 @@ export const AdminStudioPage: React.FC = () => {
       ...prev,
       brand: {
         ...prev.brand,
-        curatorName: profile.display_name || prev.brand.curatorName,
+        curatorName: prev.brand.curatorName.trim() || profile.display_name,
         spotifyHandle: `@${profile.id}`,
         followersCount: profile.followersCount || prev.brand.followersCount,
         spotifyProfileUrl: profile.profileUrl || prev.brand.spotifyProfileUrl,
         headerCtaUrl: profile.profileUrl || prev.brand.headerCtaUrl,
-        curatorAvatarUrl: profile.avatarUrl || prev.brand.curatorAvatarUrl,
+        curatorAvatarUrl:
+          profile.avatarUrl && isSpotifyManagedImageUrl(prev.brand.curatorAvatarUrl)
+            ? profile.avatarUrl
+            : prev.brand.curatorAvatarUrl,
       },
     }));
   };
 
-  const handleImportSpotifyPlaylists = (imported: Playlist[]) => {
-    setDraft((prev) => {
-      const existingById = new Map(prev.playlists.map((p) => [p.id, p]));
-      for (const pl of imported) {
-        const prevItem = existingById.get(pl.id);
-        existingById.set(
-          pl.id,
-          prevItem
-            ? {
-                ...pl,
-                slug: prevItem.slug || pl.slug,
-                featured: prevItem.featured,
-                visible: prevItem.visible,
-                customButtons: prevItem.customButtons,
-              }
-            : pl
+  const handleImportFetchedPlaylists = (
+    fetched: SpotifyFetchedPlaylist[],
+    defaultMoodForNew = 'Curated'
+  ) => {
+    const { playlists: nextPlaylists, diff, firstTouchedId } = mergeSpotifyPlaylistsIntoExisting(
+      draftRef.current.playlists,
+      fetched,
+      defaultMoodForNew
+    );
+    setDraft((prev) => ({
+      ...prev,
+      playlists: nextPlaylists,
+    }));
+    if (firstTouchedId && !draftRef.current.playlists.some((p) => p.id === selectedPlaylistId)) {
+      setSelectedPlaylistId(firstTouchedId);
+    }
+    showToast(formatSpotifySyncSummary(diff));
+  };
+
+  const executeSyncSinglePlaylist = async (token: string, playlistId: string) => {
+    const target = draftRef.current.playlists.find((p) => p.id === playlistId);
+    if (!target) return;
+    const spotifyId = extractSpotifyPlaylistId(target);
+    if (!spotifyId) {
+      showToast('Add a valid Spotify playlist URL to refresh this playlist', 'error');
+      return;
+    }
+
+    setSyncingPlaylistId(playlistId);
+    try {
+      const fetched = await fetchSpotifyPlaylistById(token, spotifyId);
+      const currentTarget =
+        draftRef.current.playlists.find((p) => p.id === playlistId) || target;
+      const merged = mergeSingleSpotifyPlaylist(currentTarget, fetched);
+
+      setDraft((prev) => ({
+        ...prev,
+        playlists: prev.playlists.map((pl) => (pl.id === playlistId ? merged.playlist : pl)),
+      }));
+
+      showToast(
+        formatSpotifySyncSummary(
+          {
+            updatedPlaylists: merged.changed ? 1 : 0,
+            addedPlaylists: 0,
+            tracksAdded: merged.added,
+            tracksRemoved: merged.removed,
+            unchangedPlaylists: merged.changed ? 0 : 1,
+          },
+          merged.playlist.title
+        )
+      );
+    } catch (err) {
+      if (err instanceof SpotifyAuthError) {
+        setPendingSyncIntent({ type: 'single', playlistId });
+        setSpotifyImportOpen(true);
+        showToast('Spotify session expired — reconnect to finish refreshing', 'info');
+      } else {
+        showToast(
+          err instanceof Error ? err.message : 'Could not refresh playlist from Spotify',
+          'error'
         );
       }
-      const nextList = Array.from(existingById.values());
-      if (imported[0]) {
-        setSelectedPlaylistId(imported[0].id);
-      }
-      return { ...prev, playlists: nextList };
-    });
+    } finally {
+      setSyncingPlaylistId(null);
+    }
   };
+
+  const executeSyncAllPlaylists = async (token: string) => {
+    const syncable = draftRef.current.playlists
+      .map((pl) => ({ playlist: pl, spotifyId: extractSpotifyPlaylistId(pl) }))
+      .filter((entry): entry is { playlist: Playlist; spotifyId: string } =>
+        Boolean(entry.spotifyId)
+      );
+
+    if (syncable.length === 0) {
+      showToast('No Spotify-linked playlists yet — use Import to add them first', 'info');
+      return;
+    }
+
+    setSyncingAll(true);
+    setSyncProgress({ done: 0, total: syncable.length });
+
+    try {
+      const fetched: SpotifyFetchedPlaylist[] = [];
+      let failedCount = 0;
+
+      for (let i = 0; i < syncable.length; i += 1) {
+        const entry = syncable[i];
+        try {
+          const result = await fetchSpotifyPlaylistById(token, entry.spotifyId);
+          fetched.push(result);
+        } catch (err) {
+          if (err instanceof SpotifyAuthError) {
+            throw err;
+          }
+          failedCount += 1;
+        }
+        setSyncProgress({ done: i + 1, total: syncable.length });
+      }
+
+      if (fetched.length > 0) {
+        const { playlists: nextPlaylists, diff } = mergeSpotifyPlaylistsIntoExisting(
+          draftRef.current.playlists,
+          fetched
+        );
+        setDraft((prev) => ({
+          ...prev,
+          playlists: nextPlaylists,
+        }));
+        const summary = formatSpotifySyncSummary(diff);
+        showToast(
+          failedCount > 0 ? `${summary} (${failedCount} skipped)` : summary
+        );
+      } else {
+        showToast('Could not reach Spotify to sync playlists. Try reconnecting.', 'error');
+      }
+    } catch (err) {
+      if (err instanceof SpotifyAuthError) {
+        setPendingSyncIntent({ type: 'all' });
+        setSpotifyImportOpen(true);
+        showToast('Spotify session expired — reconnect to finish syncing', 'info');
+      } else {
+        showToast(
+          err instanceof Error ? err.message : 'Failed to sync playlists from Spotify',
+          'error'
+        );
+      }
+    } finally {
+      setSyncingAll(false);
+      setSyncProgress(null);
+    }
+  };
+
+  const handleTriggerSyncAll = () => {
+    if (syncingAll || syncingPlaylistId) return;
+    const syncableCount = draft.playlists.filter((p) => Boolean(extractSpotifyPlaylistId(p))).length;
+    if (syncableCount === 0) {
+      setPendingSyncIntent(null);
+      setSpotifyImportOpen(true);
+      return;
+    }
+
+    const token = getSavedSpotifyToken();
+    if (!token) {
+      setPendingSyncIntent({ type: 'all' });
+      setSpotifyImportOpen(true);
+      return;
+    }
+    void executeSyncAllPlaylists(token);
+  };
+
+  const handleTriggerSyncSingle = (playlistId: string) => {
+    if (syncingAll || syncingPlaylistId) return;
+    const target = draft.playlists.find((p) => p.id === playlistId);
+    if (!target || !extractSpotifyPlaylistId(target)) {
+      showToast('Paste a Spotify playlist URL first to refresh from Spotify', 'info');
+      return;
+    }
+
+    const token = getSavedSpotifyToken();
+    if (!token) {
+      setPendingSyncIntent({ type: 'single', playlistId });
+      setSpotifyImportOpen(true);
+      return;
+    }
+    void executeSyncSinglePlaylist(token, playlistId);
+  };
+
+  const handleSpotifyTokenConnected = async (token: string) => {
+    const intent = pendingSyncIntent;
+    setPendingSyncIntent(null);
+    setSpotifyImportOpen(false);
+    if (!intent) return;
+    if (intent.type === 'all') {
+      await executeSyncAllPlaylists(token);
+    } else {
+      await executeSyncSinglePlaylist(token, intent.playlistId);
+    }
+  };
+
+  const syncableSpotifyCount = draft.playlists.filter((p) =>
+    Boolean(extractSpotifyPlaylistId(p))
+  ).length;
+
+  const pendingActionLabel = (() => {
+    if (!pendingSyncIntent) return null;
+    if (pendingSyncIntent.type === 'all') {
+      return `Ready to sync all ${syncableSpotifyCount} Spotify playlist${
+        syncableSpotifyCount === 1 ? '' : 's'
+      }`;
+    }
+    const target = draft.playlists.find((p) => p.id === pendingSyncIntent.playlistId);
+    return target ? `Ready to refresh “${target.title}” from Spotify` : 'Ready to refresh playlist';
+  })();
 
   const renderButtonsEditor = (
     title: string,
@@ -547,8 +742,27 @@ export const AdminStudioPage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
+              onClick={handleTriggerSyncAll}
+              disabled={syncingAll || Boolean(syncingPlaylistId)}
+              title="Refresh tracks, covers & titles from Spotify while keeping your categories, mood tags, years, slugs & notes"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-white whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+            >
+              {syncingAll ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <RefreshCw className="w-3.5 h-3.5" style={{ color: accent }} />
+              )}
+              <span className={syncProgress ? 'font-mono-tabular' : undefined}>
+                {syncingAll && syncProgress
+                  ? `Syncing ${syncProgress.done}/${syncProgress.total}...`
+                  : 'Sync Spotify'}
+              </span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => navigate('/')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs font-medium text-zinc-200 whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs font-medium text-zinc-200 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>View Showcase</span>
@@ -557,7 +771,7 @@ export const AdminStudioPage: React.FC = () => {
             <button
               type="button"
               onClick={exportConfigJson}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs font-medium text-zinc-200 whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs font-medium text-zinc-200 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export JSON</span>
@@ -567,7 +781,7 @@ export const AdminStudioPage: React.FC = () => {
               type="button"
               onClick={handleSave}
               style={{ backgroundColor: accent, color: accentText }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer hover:opacity-95"
+              className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer hover:opacity-95"
             >
               {isDirty ? <Save className="w-3.5 h-3.5" /> : <Check className="w-3.5 h-3.5" />}
               <span>{isDirty ? 'Save Changes' : 'Saved'}</span>
@@ -576,7 +790,7 @@ export const AdminStudioPage: React.FC = () => {
             <button
               type="button"
               onClick={logout}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-800 hover:border-zinc-700 text-xs font-medium text-zinc-400 hover:text-white whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-800 hover:border-zinc-700 text-xs font-medium text-zinc-400 hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out</span>
@@ -627,8 +841,11 @@ export const AdminStudioPage: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => setSpotifyImportOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-white cursor-pointer"
+                    onClick={() => {
+                      setPendingSyncIntent(null);
+                      setSpotifyImportOpen(true);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-white cursor-pointer whitespace-nowrap"
                   >
                     <IconGlyph name="spotify" className="w-3.5 h-3.5" />
                     <span>Import</span>
@@ -717,6 +934,27 @@ export const AdminStudioPage: React.FC = () => {
                           </button>
                           <button
                             type="button"
+                            disabled={
+                              syncingAll ||
+                              Boolean(syncingPlaylistId) ||
+                              !extractSpotifyPlaylistId(pl)
+                            }
+                            onClick={() => handleTriggerSyncSingle(pl.id)}
+                            title={
+                              extractSpotifyPlaylistId(pl)
+                                ? 'Refresh tracks & art from Spotify (keeps tags & settings)'
+                                : 'Add a Spotify playlist URL to enable refresh'
+                            }
+                            className="p-1.5 rounded-md border border-zinc-800 text-zinc-400 hover:text-white disabled:opacity-30 cursor-pointer"
+                          >
+                            <RefreshCw
+                              className={`w-3.5 h-3.5 ${
+                                syncingPlaylistId === pl.id ? 'animate-spin text-white' : ''
+                              }`}
+                            />
+                          </button>
+                          <button
+                            type="button"
                             onClick={() => handleDuplicatePlaylist(pl)}
                             title="Duplicate playlist"
                             className="p-1.5 rounded-md border border-zinc-800 text-zinc-400 hover:text-white cursor-pointer"
@@ -779,19 +1017,41 @@ export const AdminStudioPage: React.FC = () => {
                 <>
                   {/* Playlist Core Details */}
                   <div className="rounded-2xl border border-zinc-800 bg-[#111113] p-5 sm:p-6 space-y-5">
-                    <div className="flex items-center justify-between gap-4 border-b border-zinc-800/80 pb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800/80 pb-4">
                       <h3 className="font-display text-lg font-semibold text-white">
                         Playlist Details
                       </h3>
-                      <label className="inline-flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={selectedPlaylist.featured}
-                          onChange={() => handleSetFeatured(selectedPlaylist.id)}
-                          className="rounded border-zinc-700"
-                        />
-                        <span>Featured Spotlight</span>
-                      </label>
+                      <div className="flex flex-wrap items-center gap-3">
+                        {extractSpotifyPlaylistId(selectedPlaylist) && (
+                          <button
+                            type="button"
+                            disabled={syncingAll || Boolean(syncingPlaylistId)}
+                            onClick={() => handleTriggerSyncSingle(selectedPlaylist.id)}
+                            title="Pull latest tracks & cover from Spotify without changing your category, mood, year, slug, or notes"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-white whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+                          >
+                            {syncingPlaylistId === selectedPlaylist.id ? (
+                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                            ) : (
+                              <RefreshCw className="w-3.5 h-3.5" style={{ color: accent }} />
+                            )}
+                            <span>
+                              {syncingPlaylistId === selectedPlaylist.id
+                                ? 'Refreshing...'
+                                : 'Refresh from Spotify'}
+                            </span>
+                          </button>
+                        )}
+                        <label className="inline-flex items-center gap-2 text-xs text-zinc-300 cursor-pointer whitespace-nowrap">
+                          <input
+                            type="checkbox"
+                            checked={selectedPlaylist.featured}
+                            onChange={() => handleSetFeatured(selectedPlaylist.id)}
+                            className="rounded border-zinc-700"
+                          />
+                          <span>Featured Spotlight</span>
+                        </label>
+                      </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -2376,9 +2636,15 @@ export const AdminStudioPage: React.FC = () => {
       <SpotifyImportModal
         open={spotifyImportOpen}
         accentColor={accent}
-        onClose={() => setSpotifyImportOpen(false)}
+        existingPlaylists={draft.playlists}
+        pendingActionLabel={pendingActionLabel}
+        onClose={() => {
+          setSpotifyImportOpen(false);
+          setPendingSyncIntent(null);
+        }}
         onSyncProfile={handleSyncSpotifyProfile}
-        onImportPlaylists={handleImportSpotifyPlaylists}
+        onImportFetched={handleImportFetchedPlaylists}
+        onTokenConnected={handleSpotifyTokenConnected}
       />
     </div>
   );
