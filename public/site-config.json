@@ -2,6 +2,7 @@
   "version": 1,
   "brand": {
     "domainName": "spotify.HimanshuChandelkar.in",
+    "logoUrl": "",
     "curatorName": "Himanshu Chandelkar",
     "curatorRole": "Playlist Curator",
     "spotifyHandle": "@31k3rzl2pqg2l5ycjf7pnfzivryi",
@@ -26,7 +27,7 @@
       {
         "id": "btn_hero_explore",
         "label": "Explore Tracklists",
-        "url": "#playlists",
+        "url": "https://spotify.HimanshuChandelkar.in/playlists",
         "icon": "headphones",
         "variant": "accent",
         "actionType": "featured_drawer",
@@ -58,6 +59,12 @@
     "bio": "Instead of letting algorithms flatten every listening session into the same predictable cycle, each collection here follows an arc—opening with texture, building momentum in the middle third, and settling gently by the closing track.",
     "connectHeading": "Direct Links & Listening Channels",
     "connectSubtext": "Jump straight into the Spotify profile, request a mood edition, or share this hub.",
+    "profileTagline": "Student",
+    "location": "Betul, Madhya Pradesh, India",
+    "contactEmail": "Direct@Himanshuchandelkar.in",
+    "websiteUrl": "https://himanshuchandelkar.in",
+    "instagramUrl": "https://www.instagram.com/Himanshuchandelkar",
+    "linkedinUrl": "https://www.linkedin.com/In/Himanshuchandelkar",
     "socialButtons": [
       {
         "id": "btn_soc_spotify",
@@ -191,7 +198,7 @@
         },
         {
           "id": "tr_c6fef1ad",
-          "title": "Chann (From \"Udta Teer\")",
+          "title": "Chann (Ranjha Jogiya [From \"Udta Teer\"])",
           "artist": "Sachin-Jigar, Arijit Singh, Amitabh Bhattacharya",
           "duration": "3:37",
           "spotifyTrackUrl": "https://open.spotify.com/track/2oxJR1QaLRhLMDVZGhf2y2"
@@ -230,6 +237,55 @@
           "artist": "Pritam, KK, Sayeed Quadri",
           "duration": "5:29",
           "spotifyTrackUrl": "https://open.spotify.com/track/3Kl8p2PxVf8eAayLwTxOIm"
+        },
+        {
+          "id": "tr_f327cbac",
+          "title": "Jiyara",
+          "artist": "Kushagra, Vampire",
+          "duration": "2:45",
+          "spotifyTrackUrl": "https://open.spotify.com/track/56qV2PcQkOp6wdBw2b5vDE"
+        },
+        {
+          "id": "tr_e4db247e",
+          "title": "Khayalon Mein",
+          "artist": "RIJJJ, trapthatflow",
+          "duration": "5:19",
+          "spotifyTrackUrl": "https://open.spotify.com/track/4Mhl7JRldlAY7hGPp3k274"
+        },
+        {
+          "id": "tr_8277eea7",
+          "title": "Tum Bin",
+          "artist": "Asad Khan Niazi, Jayyke",
+          "duration": "3:26",
+          "spotifyTrackUrl": "https://open.spotify.com/track/1DoR69qvFOoDvgqsuDotxA"
+        },
+        {
+          "id": "tr_ce179830",
+          "title": "Lay Jaa",
+          "artist": "Keshav Tyohar",
+          "duration": "3:04",
+          "spotifyTrackUrl": "https://open.spotify.com/track/0sfGeb11ou2BUzctbJaJgG"
+        },
+        {
+          "id": "tr_6a807514",
+          "title": "Khaali",
+          "artist": "Abeer Chopra, Arav Dhawan",
+          "duration": "2:39",
+          "spotifyTrackUrl": "https://open.spotify.com/track/2Ez8HGMO4FjD18PW5saEAL"
+        },
+        {
+          "id": "tr_5cdc9a05",
+          "title": "Mehak",
+          "artist": "Kartik, ABS",
+          "duration": "2:30",
+          "spotifyTrackUrl": "https://open.spotify.com/track/6gspHdgzQ4VEiMRL99RH1u"
+        },
+        {
+          "id": "tr_6ab89852",
+          "title": "Adaa",
+          "artist": "Shashwat Dixit",
+          "duration": "2:03",
+          "spotifyTrackUrl": "https://open.spotify.com/track/4sKvP08Y0SHCpDHrcB53UF"
         }
       ]
     },
@@ -241,7 +297,7 @@
       "year": "2026",
       "description": "it’s 3:00 am, the room is dark, the world is asleep, and you're stuck in a loop of memories you can't replay in real life. slow hindi indie, soft urdu acoustics, and late-night longing.",
       "curatorNote": "Synced directly from Spotify (Public playlist).",
-      "coverUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84d6396aab2990fd3c45550a3d",
+      "coverUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84d6396aab2990fd3c45550a3d",
       "spotifyUrl": "https://open.spotify.com/playlist/2A43QHqniMRnRXx6Z9JrAG",
       "featured": false,
       "visible": true,
@@ -253,6 +309,20 @@
           "artist": "Navjot Ahuja",
           "duration": "5:15",
           "spotifyTrackUrl": "https://open.spotify.com/track/0Y0qi12uVrC1aTvZ0edihf"
+        },
+        {
+          "id": "tr_9193c9df",
+          "title": "Khwaab",
+          "artist": "Anumita Nadesan",
+          "duration": "2:58",
+          "spotifyTrackUrl": "https://open.spotify.com/track/0iEdt7cayQ2XbicDeWFztj"
+        },
+        {
+          "id": "tr_38cdb936",
+          "title": "Dekha Hi Nahi",
+          "artist": "Osho Jain",
+          "duration": "3:41",
+          "spotifyTrackUrl": "https://open.spotify.com/track/5zK7gzWMZlT4TUf2iN2Wjw"
         },
         {
           "id": "tr_8a14bfb0",
@@ -309,6 +379,13 @@
           "artist": "Haavi",
           "duration": "2:54",
           "spotifyTrackUrl": "https://open.spotify.com/track/2ztRxRCLjEnfTbPB5GoaWJ"
+        },
+        {
+          "id": "tr_e8db6dc7",
+          "title": "Sahiba",
+          "artist": "Aditya Rikhari",
+          "duration": "3:10",
+          "spotifyTrackUrl": "https://open.spotify.com/track/0eLtIxPRNJfsmehITZ1qaJ"
         },
         {
           "id": "tr_1ef9da28",
@@ -416,25 +493,11 @@
           "spotifyTrackUrl": "https://open.spotify.com/track/0Y21NIdWYMo3B3iIiJ3g25"
         },
         {
-          "id": "tr_38cdb936",
-          "title": "Dekha Hi Nahi",
-          "artist": "Osho Jain",
-          "duration": "3:41",
-          "spotifyTrackUrl": "https://open.spotify.com/track/5zK7gzWMZlT4TUf2iN2Wjw"
-        },
-        {
           "id": "tr_22fb219b",
           "title": "Ghar",
           "artist": "Amrit",
           "duration": "3:47",
           "spotifyTrackUrl": "https://open.spotify.com/track/6Gb97rD9AxFksiglZjJb6Y"
-        },
-        {
-          "id": "tr_e8db6dc7",
-          "title": "Sahiba",
-          "artist": "Aditya Rikhari",
-          "duration": "3:10",
-          "spotifyTrackUrl": "https://open.spotify.com/track/0eLtIxPRNJfsmehITZ1qaJ"
         },
         {
           "id": "tr_6c3b7cc4",
@@ -463,13 +526,6 @@
           "artist": "Anuj Rehan, Ananya Sharma, Amit Verma",
           "duration": "2:34",
           "spotifyTrackUrl": "https://open.spotify.com/track/2yqzP1gok7VS5TRwzFuPae"
-        },
-        {
-          "id": "tr_9193c9df",
-          "title": "Khwaab",
-          "artist": "Anumita Nadesan",
-          "duration": "2:58",
-          "spotifyTrackUrl": "https://open.spotify.com/track/0iEdt7cayQ2XbicDeWFztj"
         },
         {
           "id": "tr_c5d89146",
@@ -575,6 +631,13 @@
           "artist": "Darshan Raval",
           "duration": "4:21",
           "spotifyTrackUrl": "https://open.spotify.com/track/6uH1jnh2rmKJI6oC00kXMI"
+        },
+        {
+          "id": "tr_59ec1436",
+          "title": "Suroor",
+          "artist": "Aditya Rikhari, Rochak Kohli, Gurpreet Saini, Lijo George",
+          "duration": "3:05",
+          "spotifyTrackUrl": "https://open.spotify.com/track/5gFi3tVdaTSsz0OEmMpMrj"
         }
       ]
     },
@@ -586,7 +649,7 @@
       "year": "2026",
       "description": "If you know,you know. If you don’t, just press play",
       "curatorNote": "Synced directly from Spotify (Public playlist).",
-      "coverUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8469b07d62bddfc33c1e80ec98",
+      "coverUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8469b07d62bddfc33c1e80ec98",
       "spotifyUrl": "https://open.spotify.com/playlist/0SfIydLfI3PtFT1Wrm2O89",
       "featured": false,
       "visible": true,
@@ -938,7 +1001,7 @@
       "year": "2026",
       "description": "she doesn’t know it yet, but she’s mine",
       "curatorNote": "Synced directly from Spotify (Public playlist).",
-      "coverUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84c55729e44d363dccfd39c985",
+      "coverUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84c55729e44d363dccfd39c985",
       "spotifyUrl": "https://open.spotify.com/playlist/16BUVUBOv3Fn7UFvVWYOYL",
       "featured": true,
       "visible": true,
@@ -946,17 +1009,17 @@
       "tracks": [
         {
           "id": "tr_042bb306",
-          "title": "Chann (From \"Udta Teer\")",
+          "title": "Chann (Ranjha Jogiya [From \"Udta Teer\"])",
           "artist": "Sachin-Jigar, Arijit Singh, Amitabh Bhattacharya",
           "duration": "3:37",
           "spotifyTrackUrl": "https://open.spotify.com/track/2oxJR1QaLRhLMDVZGhf2y2"
         },
         {
-          "id": "tr_ba654593",
-          "title": "Dilruba Dilnasheen",
-          "artist": "Rito Riba, Siddhant Kaushal",
-          "duration": "2:53",
-          "spotifyTrackUrl": "https://open.spotify.com/track/3ZhV3K4tmdYofyLKPS5KqF"
+          "id": "tr_c674522e",
+          "title": "Mera Pyar Tera Pyar (From \"Jalebi\")",
+          "artist": "Jeet Gannguli, Arijit Singh",
+          "duration": "4:35",
+          "spotifyTrackUrl": "https://open.spotify.com/track/68PgU2ZNdfWS5EZDchvXo4"
         },
         {
           "id": "tr_aa2f5f4b",
@@ -1034,13 +1097,98 @@
           "artist": "Vishal Mishra, Rashmeet Kaur",
           "duration": "3:43",
           "spotifyTrackUrl": "https://open.spotify.com/track/0645eBDehHcqfiF15hscQV"
+        },
+        {
+          "id": "tr_b032f839",
+          "title": "Aaj Se Teri",
+          "artist": "Amit Trivedi, Arijit Singh",
+          "duration": "5:12",
+          "spotifyTrackUrl": "https://open.spotify.com/track/0EwRpK9wY6lHfcJSt82w4x"
+        },
+        {
+          "id": "tr_5144e161",
+          "title": "Deewana Kar Raha Hai",
+          "artist": "Javed Ali",
+          "duration": "5:38",
+          "spotifyTrackUrl": "https://open.spotify.com/track/2tva3nN2kQhBjHMC7Zlty6"
+        },
+        {
+          "id": "tr_b75857ab",
+          "title": "Khayalon Mein",
+          "artist": "RIJJJ, trapthatflow",
+          "duration": "5:19",
+          "spotifyTrackUrl": "https://open.spotify.com/track/4Mhl7JRldlAY7hGPp3k274"
+        },
+        {
+          "id": "tr_ba654593",
+          "title": "Dilruba Dilnasheen",
+          "artist": "Rito Riba, Siddhant Kaushal",
+          "duration": "2:53",
+          "spotifyTrackUrl": "https://open.spotify.com/track/3ZhV3K4tmdYofyLKPS5KqF"
+        },
+        {
+          "id": "tr_4f32f63f",
+          "title": "Jogan Piya",
+          "artist": "ZelliX",
+          "duration": "3:37",
+          "spotifyTrackUrl": "https://open.spotify.com/track/1ptrvVtWNBG3ew0y24VadJ"
+        },
+        {
+          "id": "tr_f8826ece",
+          "title": "Tum Bin",
+          "artist": "Asad Khan Niazi, Jayyke",
+          "duration": "3:26",
+          "spotifyTrackUrl": "https://open.spotify.com/track/1DoR69qvFOoDvgqsuDotxA"
+        },
+        {
+          "id": "tr_fab92eb4",
+          "title": "Humsafar (From \"Saiyaara\")",
+          "artist": "Sachet-Parampara, Sachet Tandon, Parampara Tandon, Irshad Kamil, Prashant Pandey",
+          "duration": "5:22",
+          "spotifyTrackUrl": "https://open.spotify.com/track/0OLTYqD8FpjkLsxJmdWmgi"
+        },
+        {
+          "id": "tr_b4984942",
+          "title": "Aashiqui Aa Gayi",
+          "artist": "Mithoon, Arijit Singh",
+          "duration": "4:20",
+          "spotifyTrackUrl": "https://open.spotify.com/track/7Bnc9gWHdjZAmjSuTY42CJ"
+        },
+        {
+          "id": "tr_942fb7b2",
+          "title": "Kaafi Hai Na (From \"Musafir Cafe\")",
+          "artist": "Garvit - Priyansh, Priyansh Srivastava, Jonita Gandhi, Garvit Soni, Aniket Shukla",
+          "duration": "3:15",
+          "spotifyTrackUrl": "https://open.spotify.com/track/0PKLIjYe9K78lky2LxUz2P"
+        },
+        {
+          "id": "tr_b7d4a74d",
+          "title": "Glow",
+          "artist": "Kushagra, Showkidd",
+          "duration": "2:47",
+          "spotifyTrackUrl": "https://open.spotify.com/track/4tn4VfTaX3KIoyKjQLYuWp"
+        },
+        {
+          "id": "tr_c52eccf3",
+          "title": "Lihaaz",
+          "artist": "Abhijeet Srivastava, Shayra Apoorva, Samyak Prasana",
+          "duration": "2:58",
+          "spotifyTrackUrl": "https://open.spotify.com/track/7F7eGanKKwcaAjhdaRZQNe"
+        },
+        {
+          "id": "tr_ff757850",
+          "title": "Love Note",
+          "artist": "Faizan, RYDM",
+          "duration": "2:24",
+          "spotifyTrackUrl": "https://open.spotify.com/track/1p89rzGhwdvgJoO6JnkSMn"
         }
-      ]
+      ],
+      "slug": ""
     },
     {
       "id": "pl_sp_0kmXnBqlJYYahQjTvmte4X",
       "title": "Punjabi Heat",
-      "category": "Mood",
+      "category": "Genre",
       "mood": "Punjabi",
       "year": "2026",
       "description": "Unmatched energy, hard beats, and top-tier Punjabi hits. Handle with care.",
