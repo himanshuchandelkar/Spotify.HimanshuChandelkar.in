@@ -1,32 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://spotify.himanshuchandelkar.in/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://spotify.himanshuchandelkar.in/playlist</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://spotify.himanshuchandelkar.in/about</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://spotify.himanshuchandelkar.in/playlist/sleepless-melodies</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84ebec96f9f366996c35602cd6</image:loc>
+      <image:title>Sleepless Melodies – Spotify Playlist by Himanshu Chandelkar</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://spotify.himanshuchandelkar.in/playlist/pov-missing-her-at-3am</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84d6396aab2990fd3c45550a3d</image:loc>
+      <image:title>POV: Missing Her At 3Am – Spotify Playlist by Himanshu Chandelkar</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://spotify.himanshuchandelkar.in/playlist/vibes</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8469b07d62bddfc33c1e80ec98</image:loc>
+      <image:title>Vibes – Spotify Playlist by Himanshu Chandelkar</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://spotify.himanshuchandelkar.in/playlist/manifesting-her</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84c55729e44d363dccfd39c985</image:loc>
+      <image:title>Manifesting Her – Spotify Playlist by Himanshu Chandelkar</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://spotify.himanshuchandelkar.in/playlist/punjabi-heat</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da843b76257035091598aab22736</image:loc>
+      <image:title>Punjabi Heat – Spotify Playlist by Himanshu Chandelkar</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://spotify.himanshuchandelkar.in/llms.txt</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://spotify.himanshuchandelkar.in/llms-full.txt</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

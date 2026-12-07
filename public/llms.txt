@@ -1,20 +1,23 @@
 # Himanshu Chandelkar — Curated Spotify Playlists
 
-> Official Spotify playlist archive curated by Himanshu Chandelkar at https://spotify.himanshuchandelkar.in. Hand-sequenced collections spanning late-night Hindi indie, soft Urdu acoustics, stripped-back unplugged sessions, and everyday favorites.
+> Official Spotify playlist archive curated by Himanshu Chandelkar (Playlist Curator · Betul, Madhya Pradesh, India) at https://spotify.himanshuchandelkar.in/. 5 public playlists (159 sequenced tracks) with full tracklists and direct Spotify links.
 
 ## Curator Identity
-- **Curator**: Himanshu Chandelkar (`Playlist Curator`)
-- **Spotify Profile**: https://open.spotify.com/user/31k3rzl2pqg2l5ycjf7pnfzivryi
-- **Playlist Hub**: https://spotify.himanshuchandelkar.in/
-- **Main Website**: https://HimanshuChandelkar.in
-- **Update Cadence**: Updated weekly
+- Name: Himanshu Chandelkar
+- Role: Playlist Curator
+- Profile Page: https://spotify.himanshuchandelkar.in/about
+- All Playlists Directory: https://spotify.himanshuchandelkar.in/playlist
+- Spotify Profile: https://open.spotify.com/user/31k3rzl2pqg2l5ycjf7pnfzivryi
+- Main Website: https://himanshuchandelkar.in
+- Direct Email: Direct@Himanshuchandelkar.in
 
-## Featured Curated Playlists
+## Curated Spotify Playlists
+- [Sleepless Melodies](https://spotify.himanshuchandelkar.in/playlist/sleepless-melodies) ([Spotify](https://open.spotify.com/playlist/7CvcPA6aLlHwKaJyhx2GFq)) — 27 tracks (1h 32m). songs to keep you company until morning. Key artists: Darshan Raval, Youngveer, Prateeksha Srivastava, Akarsh Shetty, Pritam, KK.
+- [POV: Missing Her At 3Am](https://spotify.himanshuchandelkar.in/playlist/pov-missing-her-at-3am) ([Spotify](https://open.spotify.com/playlist/2A43QHqniMRnRXx6Z9JrAG)) — 47 tracks (2h 35m). it’s 3:00 am, the room is dark, the world is asleep, and you're stuck in a loop of memories you can't replay in real life. slow hindi indie, soft urdu acoustics, and late-night longing. Key artists: Suyash, AviVerse, Avinash Kumar, Abhishek Shukla, ABS, Danny.
+- [Vibes](https://spotify.himanshuchandelkar.in/playlist/vibes) ([Spotify](https://open.spotify.com/playlist/0SfIydLfI3PtFT1Wrm2O89)) — 48 tracks (2h 58m). If you know,you know. If you don’t, just press play. Key artists: Arijit Singh, Darshan Raval, Asim Azhar, Jubin Nautiyal, Badshah, Pritam.
+- [Manifesting Her](https://spotify.himanshuchandelkar.in/playlist/manifesting-her) ([Spotify](https://open.spotify.com/playlist/16BUVUBOv3Fn7UFvVWYOYL)) — 28 tracks (1h 54m). she doesn’t know it yet, but she’s mine. Key artists: Arijit Singh, Abhijeet Srivastava, Shayra Apoorva, Vishal Mishra, Sachin-Jigar, Amitabh Bhattacharya.
+- [Punjabi Heat](https://spotify.himanshuchandelkar.in/playlist/punjabi-heat) ([Spotify](https://open.spotify.com/playlist/0kmXnBqlJYYahQjTvmte4X)) — 9 tracks (26m). Unmatched energy, hard beats, and top-tier Punjabi hits. Handle with care. Key artists: Karan Aujla, Parmish Verma, Starboy X, Amrinder Gill, Raj Ranjodh, Dr Zeus.
 
-- [POV: Missing Her At 3Am](https://open.spotify.com/playlist/2A43QHqniMRnRXx6Z9JrAG): Category: Mood · Tag: 3Am · 46 tracks. Late-night Hindi indie, soft Urdu acoustics, and midnight longing featuring Navjot Ahuja, Niyam, Aditya Rikhari, Anuv Jain, Osho Jain, Darshan Raval, and Shreya Ghoshal.
-- [Vibes](https://open.spotify.com/playlist/0SfIydLfI3PtFT1Wrm2O89): Category: Activities · Tag: favorite's · 41 tracks. Personal all-time rotation featuring Arijit Singh, Pritam, KK, Jubin Nautiyal, Asim Azhar, Anuv Jain, Darshan Raval, Hasan Raheem, and Satinder Sartaaj.
-- [Feel Acoustic](https://open.spotify.com/playlist/4IsPbzKlhBpWNdC4UiG4yP): Category: Genre · Tag: Acoustic · 16 tracks. Stripped-back unplugged and acoustic Hindi/Urdu sessions featuring Aditya Rikhari, Faheem Abdullah, Asim Azhar, Mitraz, Saahel, Maanu, and Harshit Saxena.
-
-## Machine-Readable Catalogs
-- [Full Tracklists & Spotify Links](https://spotify.himanshuchandelkar.in/llms-full.txt): Complete track-by-track catalog with artist credits, durations, and direct Spotify track URLs.
-- [Live Site Configuration JSON](https://spotify.himanshuchandelkar.in/site-config.json): Structured JSON feed powering the showcase.
+## Machine-Readable Indexes
+- [Full Tracklists & AI Context](https://spotify.himanshuchandelkar.in/llms-full.txt): Complete song-by-song tracklists, artists, durations, and Spotify links for every playlist.
+- [XML Sitemap](https://spotify.himanshuchandelkar.in/sitemap.xml): Canonical index of all playlist pages and cover artwork.

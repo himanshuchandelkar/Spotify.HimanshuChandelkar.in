@@ -118,48 +118,51 @@ export function buildSeoDescription(config: SiteConfig): string {
   const visible = config.playlists.filter((p) => p.visible);
   const curator = config.brand.curatorName?.trim() || config.brand.domainName;
   const names = visible
-    .slice(0, 4)
+    .slice(0, 5)
     .map((p) => p.title)
     .join(', ');
 
   if (names) {
     return truncateAtWord(
-      `Stream curated Spotify playlists by ${curator}: ${names}. Explore full tracklists, featured artists, and mood analytics.`,
+      `Stream Spotify playlists by ${curator}: ${names}. Explore full tracklists, featured artists, and direct Spotify links.`,
       160
     );
   }
 
   return truncateAtWord(
-    config.hero.subheadline?.trim() ||
-      `Explore curated Spotify playlists, liner notes, and interactive tracklists by ${curator}.`,
+    `Explore curated Spotify playlists and full tracklists by ${curator}.`,
     160
   );
 }
 
 export function buildPlaylistSeoDescription(config: SiteConfig, playlist: Playlist): string {
   const curator = config.brand.curatorName?.trim() || config.brand.domainName;
-  const category = resolvePlaylistCategory(playlist);
   const topArtists = extractTopArtists(playlist.tracks, 4);
   const cleanDesc = (playlist.description || '').replace(/\s+/g, ' ').trim();
+  const descSentence = cleanDesc
+    ? /[.!?]$/.test(cleanDesc)
+      ? cleanDesc
+      : `${cleanDesc}.`
+    : '';
   const trackLabel = `${playlist.tracks.length} ${playlist.tracks.length === 1 ? 'track' : 'tracks'}`;
 
-  if (cleanDesc && topArtists.length > 0) {
+  if (descSentence && topArtists.length > 0) {
     return truncateAtWord(
-      `${cleanDesc} ${trackLabel} featuring ${topArtists.join(', ')}. Curated by ${curator} on Spotify.`,
+      `${descSentence} ${trackLabel} featuring ${topArtists.join(', ')}. Curated by ${curator} on Spotify.`,
       160
     );
+  }
+  if (descSentence) {
+    return truncateAtWord(`${descSentence} ${trackLabel} curated by ${curator} on Spotify.`, 160);
   }
   if (topArtists.length > 0) {
     return truncateAtWord(
-      `Listen to ${playlist.title} (${playlist.mood || category} Spotify playlist) by ${curator} with ${trackLabel} featuring ${topArtists.join(', ')}.`,
+      `Stream "${playlist.title}" on Spotify — ${trackLabel} featuring ${topArtists.join(', ')}, curated by ${curator}.`,
       160
     );
   }
-  if (cleanDesc) {
-    return truncateAtWord(`${cleanDesc} (${trackLabel} curated by ${curator} on Spotify.)`, 160);
-  }
   return truncateAtWord(
-    `Stream ${playlist.title}, a ${playlist.mood || category} Spotify playlist with ${trackLabel} curated by ${curator}.`,
+    `Stream "${playlist.title}" on Spotify — ${trackLabel} curated by ${curator}.`,
     160
   );
 }
@@ -293,12 +296,14 @@ function buildCuratorEntity(config: SiteConfig, origin: string) {
     }
   }
 
+  const curatorRole = config.brand.curatorRole?.trim() || 'Playlist Curator';
+
   return {
     '@type': 'Person',
     '@id': curatorId,
     name: config.brand.curatorName,
     alternateName: config.brand.spotifyHandle,
-    jobTitle: config.curator.profileTagline || config.brand.curatorRole || 'Playlist Curator',
+    jobTitle: curatorRole,
     description: config.curator.bio,
     ...(config.brand.curatorAvatarUrl ? { image: config.brand.curatorAvatarUrl } : {}),
     url: `${origin}/about`,
@@ -315,8 +320,7 @@ function buildCuratorEntity(config: SiteConfig, origin: string) {
     knowsAbout: Array.from(
       new Set([
         'Spotify Playlist Curation',
-        'Hindi Indie Music',
-        'Acoustic Music',
+        ...visiblePlaylists.map((p) => p.title).filter(Boolean),
         ...visiblePlaylists.map((p) => p.mood).filter(Boolean),
         ...visiblePlaylists.map((p) => resolvePlaylistCategory(p)),
       ])
@@ -373,8 +377,8 @@ export function buildStructuredDataGraph(
       acceptedAnswer: {
         '@type': 'Answer',
         text: topArtists.length
-          ? `Featured artists across the archive include ${topArtists.join(', ')}, alongside curated Hindi indie, Punjabi, acoustic, and late-night vocalists.`
-          : `The archive features hand-picked indie, acoustic, and late-night tracks.`,
+          ? `Featured artists across ${config.brand.curatorName}'s Spotify playlists include ${topArtists.join(', ')}.`
+          : `Browse each playlist on ${config.brand.domainName} to view every featured artist and track.`,
       },
     },
     {
@@ -484,7 +488,6 @@ function buildPlaylistDetailGraph(
 ) {
   const visiblePlaylists = config.playlists.filter((p) => p.visible);
   const curatorId = `${origin}/#curator`;
-  const category = resolvePlaylistCategory(playlist);
   const topArtists = extractTopArtists(playlist.tracks, 8);
   const runtime = formatTotalDuration(playlist.tracks.map((t) => t.duration));
   const spotifyUrl = sanitizeExternalUrl(playlist.spotifyUrl);
@@ -504,12 +507,12 @@ function buildPlaylistDetailGraph(
     },
     {
       '@type': 'Question',
-      name: `What mood or genre is "${playlist.title}" best for?`,
+      name: `What is "${playlist.title}" about?`,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `${playlist.description || `"${playlist.title}" is categorized under ${category} (${playlist.mood}).`} Category: ${category}${
-          playlist.mood ? ` · ${playlist.mood}` : ''
-        }.`,
+        text: playlist.description?.trim()
+          ? `"${playlist.title}" — ${playlist.description.trim()} (${playlist.tracks.length} tracks curated by ${config.brand.curatorName} on Spotify).`
+          : `"${playlist.title}" is a ${playlist.tracks.length}-track Spotify playlist curated by ${config.brand.curatorName}.`,
       },
     },
     {
@@ -610,7 +613,7 @@ function buildHomeNoscriptHtml(config: SiteConfig, origin: string): string {
 
 function buildProfileNoscriptHtml(config: SiteConfig, origin: string): string {
   const visible = config.playlists.filter((p) => p.visible);
-  const identity = [config.curator.profileTagline, config.curator.location]
+  const identity = [config.brand.curatorRole || 'Playlist Curator', config.curator.location]
     .filter(Boolean)
     .join(' · ');
   const links = [
@@ -748,9 +751,8 @@ export function resolveRouteSeo(
   } else if (isProfileRoute) {
     title = `About ${config.brand.curatorName} – Profile & Playlists`;
     ogType = 'profile';
-    const identity = [config.curator.profileTagline, config.curator.location]
-      .filter(Boolean)
-      .join(' · ');
+    const roleLabel = config.brand.curatorRole?.trim() || 'Playlist Curator';
+    const identity = [roleLabel, config.curator.location].filter(Boolean).join(' · ');
     description = truncateAtWord(
       `${config.brand.curatorName}${identity ? ` (${identity})` : ''} — ${config.curator.bio}`,
       160
@@ -758,7 +760,7 @@ export function resolveRouteSeo(
     keywords = Array.from(
       new Set([
         config.brand.curatorName,
-        config.curator.profileTagline || 'Student',
+        roleLabel,
         config.curator.location || '',
         'Spotify Playlist Curator',
         config.brand.domainName,
@@ -875,20 +877,24 @@ export function buildLlmsTxt(config: SiteConfig, explicitOrigin?: string): strin
   const origin = getCanonicalOrigin(config, explicitOrigin);
   const visible = config.playlists.filter((p) => p.visible);
   const totalTracks = visible.reduce((sum, p) => sum + p.tracks.length, 0);
-  const identity = [config.curator.profileTagline, config.curator.location]
-    .filter(Boolean)
-    .join(' · ');
+  const roleLabel = config.brand.curatorRole?.trim() || 'Playlist Curator';
+  const identity = [roleLabel, config.curator.location].filter(Boolean).join(' · ');
 
   const playlistLines = visible
     .map((pl) => {
       const pageUrl = `${origin}${getPlaylistPath(pl, visible)}`;
       const spotifyUrl = sanitizeExternalUrl(pl.spotifyUrl);
-      const category = resolvePlaylistCategory(pl);
       const topArtists = extractTopArtists(pl.tracks, 6).join(', ');
       const runtime = formatTotalDuration(pl.tracks.map((t) => t.duration));
-      return `- [${pl.title}](${pageUrl}) ([Spotify](${spotifyUrl})) — ${category} · ${pl.mood} · ${pl.tracks.length} tracks${
+      const cleanDesc = (pl.description || '').replace(/\s+/g, ' ').trim();
+      const descText = cleanDesc
+        ? /[.!?]$/.test(cleanDesc)
+          ? cleanDesc
+          : `${cleanDesc}.`
+        : '';
+      return `- [${pl.title}](${pageUrl}) ([Spotify](${spotifyUrl})) — ${pl.tracks.length} tracks${
         runtime !== '0m' ? ` (${runtime})` : ''
-      }. ${pl.description}${topArtists ? ` Key artists: ${topArtists}.` : ''}`;
+      }.${descText ? ` ${descText}` : ''}${topArtists ? ` Key artists: ${topArtists}.` : ''}`;
     })
     .join('\n');
 
@@ -896,10 +902,11 @@ export function buildLlmsTxt(config: SiteConfig, explicitOrigin?: string): strin
 
 > Official Spotify playlist archive curated by ${config.brand.curatorName}${
     identity ? ` (${identity})` : ''
-  } at ${origin}/. ${visible.length} public playlists (${totalTracks} sequenced tracks) with full tracklists, mood analytics, and direct Spotify streaming links.
+  } at ${origin}/. ${visible.length} public playlists (${totalTracks} sequenced tracks) with full tracklists and direct Spotify links.
 
 ## Curator Identity
 - Name: ${config.brand.curatorName}
+- Role: ${roleLabel}
 - Profile Page: ${origin}/about
 - All Playlists Directory: ${origin}/playlist
 - Spotify Profile: ${sanitizeExternalUrl(config.brand.spotifyProfileUrl)}
@@ -952,8 +959,11 @@ ${trackRows}
     })
     .join('\n---\n\n');
 
+  const roleLabel = config.brand.curatorRole?.trim() || 'Playlist Curator';
+
   return `# ${config.brand.curatorName} — Complete Spotify Playlist Archive (${visible.length} Playlists, ${totalTracks} Tracks)
 
+Curator: ${config.brand.curatorName} (${roleLabel})
 Canonical Hub: ${origin}/
 All Playlists: ${origin}/playlist
 Curator Profile: ${origin}/about

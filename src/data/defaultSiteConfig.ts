@@ -38,7 +38,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     headlineLead: 'Playlists built for',
     headlineItalic: 'late hours.',
     subheadline:
-      'A compact, evolving rotation of late-night soundscapes and deep focus tracks. Quality over volume—updated whenever something worth sharing drops.',
+      'A hand-picked rotation of late-night favorites, unfiltered vibes, and high-energy tracks—synced straight from Spotify.',
     heroImageUrl: heroStudioImg,
     heroImageCaption: 'Listening Room',
     actionButtons: [
@@ -108,7 +108,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     accentColor: '#1DB954',
     faviconUrl: '',
     layoutMode: 'bento',
-    marqueeText: 'Midnight Drive · Analog Soul · Concrete Synth · Dawn Acoustic',
+    marqueeText: 'Sleepless Melodies · POV: Missing Her At 3Am · Vibes · Manifesting Her · Punjabi Heat',
     showMarquee: true,
     showStats: true,
     showCuratorSection: true,

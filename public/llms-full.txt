@@ -1,135 +1,243 @@
-# Himanshu Chandelkar — Complete Spotify Playlist & Track Catalog
+# Himanshu Chandelkar — Complete Spotify Playlist Archive (5 Playlists, 159 Tracks)
 
-- **Hub URL**: https://spotify.himanshuchandelkar.in/
-- **Main Site**: https://HimanshuChandelkar.in
-- **Spotify Profile**: https://open.spotify.com/user/31k3rzl2pqg2l5ycjf7pnfzivryi
-- **Curator**: Himanshu Chandelkar (Playlist Curator)
-- **Genres & Themes**: Hindi Indie, Urdu Acoustic, Bollywood Acoustic, Late-Night Longing, Unplugged Sessions, Deep Focus, Favorites
-- **Total Public Playlists**: 3 (103 sequenced tracks)
-
----
-
-## 1. POV: Missing Her At 3Am (Featured)
-- **Category**: Mood (`3Am`)
-- **Spotify URL**: https://open.spotify.com/playlist/2A43QHqniMRnRXx6Z9JrAG
-- **Description**: It’s 3:00 am, the room is dark, the world is asleep, and you're stuck in a loop of memories you can't replay in real life. Slow Hindi indie, soft Urdu acoustics, and late-night longing.
-- **Tracks (46)**:
-  1. Aankhein — Navjot Ahuja (5:15) | https://open.spotify.com/track/0Y0qi12uVrC1aTvZ0edihf
-  2. Baklava — Danny, Suyash, ZAYL (1:49) | https://open.spotify.com/track/0zriRZdVIwKBjkRhNpX4ei
-  3. Tum Se Tum Tak — Niyam (2:37) | https://open.spotify.com/track/4uAQEXmgvtEDKQgeyYrlUd
-  4. Iraada — Niyam (4:20) | https://open.spotify.com/track/1vtoDOyIB1CxhbhHgw83uu
-  5. Barsaat — Banjaare, Roni (3:05) | https://open.spotify.com/track/0DpUQ3mpAGy3bYsEKVy6t5
-  6. Dil Sukoon — Third Fret, HAVI (4:08) | https://open.spotify.com/track/4osxhIuTdjbH6KMasdHRQF
-  7. Berang — AviVerse, Avinash Kumar, Abhishek Shukla, ABS (2:45) | https://open.spotify.com/track/1F453yHbGot5pUjAPKYc77
-  8. Khat — Navjot Ahuja (4:56) | https://open.spotify.com/track/3gixnmepHSsyAuho34rprN
-  9. Kankaan — Haavi (2:54) | https://open.spotify.com/track/2ztRxRCLjEnfTbPB5GoaWJ
-  10. Koi Naa — Euphoria, Palash Sen, Nazar Pandher Group (4:50) | https://open.spotify.com/track/3snFPZxwmqs7sVIKn4S0ZI
-  11. Jaan Nisar — Suyash, Danny, Prateeksha Srivastava, vivasvan (2:39) | https://open.spotify.com/track/4VRCFJuM93O7XU8oppf2w2
-  12. Sathiyaa — AviVerse, Avinash Kumar, Abhishek Shukla, ABS (4:06) | https://open.spotify.com/track/5rlLoAWmckKh5XYVvvucnN
-  13. Bairaagi — SINASH (3:14) | https://open.spotify.com/track/57zCxL1K0LeFo0q2g7vMCM
-  14. Rehna Hai — Sanjana Devarajan (2:43) | https://open.spotify.com/track/1L1aRDypeV37UiqKrzmQVu
-  15. Tere Bin — AviVerse, Avinash Kumar, Abhishek Shukla, ABS (3:15) | https://open.spotify.com/track/6UJUECUvWw73knm62Mrr4s
-  16. Zulfein — Mehul Mahesh, Dj AYnik (3:18) | https://open.spotify.com/track/6GK02ZOmn7hzEOWVc4YfwC
-  17. Dil Aaya — AviVerse, Avinash Kumar, Abhishek Shukla, ABS (2:55) | https://open.spotify.com/track/71E6tbvXHNg3A5zsvW241U
-  18. Yahin Guzaar Doon — Amaal Mallik, Shreya Ghoshal, Kunaal Vermaa (4:33) | https://open.spotify.com/track/581QL3x7Cfw1RNqZe0OPfC
-  19. Keh De — Suyash, vivasvan (2:58) | https://open.spotify.com/track/3Fl8GfKgXR0tDN8P0nhKuW
-  20. Dariaa — Danny, Suyash (2:33) | https://open.spotify.com/track/1IIK5l7cDgwNeaDSqzkqPe
-  21. Rasmein — Anmol A (2:38) | https://open.spotify.com/track/7N2OHJtXIydJUo1lHQDdm9
-  22. Parindon Sa — Ishaan Nigam, Shubham Agrawal (3:12) | https://open.spotify.com/track/3FkIN7Ww7bBErJH1rhwMyF
-  23. Kehende Mere — Anmol A (2:28) | https://open.spotify.com/track/0gXyQJrN3mo7IBgNU1G84p
-  24. Yaara Ve — Aman Bhau, Niharika Bhau (2:48) | https://open.spotify.com/track/7vRw2naV5xVNkGNSTyLlMb
-  25. Gustakh Dil — Izhaar (2:27) | https://open.spotify.com/track/0Y21NIdWYMo3B3iIiJ3g25
-  26. Marammatein — Utsavi Jha, Janisht Joshi (3:51) | https://open.spotify.com/track/5IvcYdbyPCoFocOu5hoZyN
-  27. Dekha Hi Nahi — Osho Jain (3:41) | https://open.spotify.com/track/5zK7gzWMZlT4TUf2iN2Wjw
-  28. Ghar — Amrit (3:47) | https://open.spotify.com/track/6Gb97rD9AxFksiglZjJb6Y
-  29. Sahiba — Aditya Rikhari (3:10) | https://open.spotify.com/track/0eLtIxPRNJfsmehITZ1qaJ
-  30. Promises — Iqlipse Nova, Vaibhav Pani (2:49) | https://open.spotify.com/track/1M8sf6fVgEgOY1vuEU0CoR
-  31. SHARMEELI — Frappe Ash, toorjo dey (2:10) | https://open.spotify.com/track/3a0cGrLF6Ac1QqG3PCoIDY
-  32. Maan Jao — Utsavi Jha (2:34) | https://open.spotify.com/track/5HzQLl5EyKpaE2dwgSaK4C
-  33. sunn — Anumita Nadesan, sudan (1:34) | https://open.spotify.com/track/1QHGcbicgTKrCk3BXzHgyu
-  34. Rangreza — Anuj Rehan, Ananya Sharma, Amit Verma (2:34) | https://open.spotify.com/track/2yqzP1gok7VS5TRwzFuPae
-  35. Khwaab — Anumita Nadesan (2:58) | https://open.spotify.com/track/0iEdt7cayQ2XbicDeWFztj
-  36. Ranjha — Noor Chahal (2:46) | https://open.spotify.com/track/7xbKboQNFZR3A4unBPmYaJ
-  37. Deewane — Navaan Sandhu, Bir, Daaku (3:26) | https://open.spotify.com/track/0S4PcH3EYQYIeLs6nLOpF1
-  38. Naal Naal Ve — Darshan Raval, Suvarna Tiwari (3:07) | https://open.spotify.com/track/5aUOygL3OxeuSfpDXkUcVf
-  39. Sirf Tum — Darshan Raval, Youngveer (3:43) | https://open.spotify.com/track/002bbcLaFvPK9NatMZJzLI
-  40. Jaadu — Darshan Raval, Youngveer (3:34) | https://open.spotify.com/track/1naQotUFUSddNWbGsd6kRi
-  41. Karwaan — Darshan Raval, Youngveer (4:02) | https://open.spotify.com/track/4nZcq85VJy9vTMx7fWDWiB
-  42. Ishq Samajh Paaye (From "Between Distances") — Aditya Rikhari, Shikhar Saxena (3:00) | https://open.spotify.com/track/1ky5Em7ZrvZptBPEjP0k94
-  43. Kho Gaye — Taaruk Raina, Mismatched - Cast (3:17) | https://open.spotify.com/track/2QophXhN2Ls2URfoPmiviC
-  44. Inaam — Anuv Jain (4:17) | https://open.spotify.com/track/52Zf1kNdojgRkkw39O6vwl
-  45. Sawaal — Abhijeet Srivastava, Siddhant Bhosle, Shayra Apoorva (3:31) | https://open.spotify.com/track/7FfCxoiaShMahjnHEGLGNu
-  46. Zulfe — Saahel, Trosk (2:39) | https://open.spotify.com/track/5Jr6BVsaP2w8YgkFxobTYf
+Curator: Himanshu Chandelkar (Playlist Curator)
+Canonical Hub: https://spotify.himanshuchandelkar.in/
+All Playlists: https://spotify.himanshuchandelkar.in/playlist
+Curator Profile: https://spotify.himanshuchandelkar.in/about
+Spotify Profile: https://open.spotify.com/user/31k3rzl2pqg2l5ycjf7pnfzivryi
+Main Website: https://himanshuchandelkar.in
+Direct Contact: Direct@Himanshuchandelkar.in
 
 ---
 
-## 2. Vibes
-- **Category**: Activities (`favorite's`)
-- **Spotify URL**: https://open.spotify.com/playlist/0SfIydLfI3PtFT1Wrm2O89
-- **Description**: If you know, you know. If you don’t, just press play.
-- **Tracks (41)**:
-  1. Barbaad (From "Saiyaara") — The Rish, Jubin Nautiyal (5:57) | https://open.spotify.com/track/7Csa4PStpuYIfUqNMKQ4V8
-  2. Aarzu (with Asim Azhar) — Asim Azhar, Noor, Khan, Madhurxo (3:05) | https://open.spotify.com/track/1GnZH0wek1fkGCQnUsK6D0
-  3. Ban Ja Tu — Charan Preet, Badshah (3:48) | https://open.spotify.com/track/1USl5qs5IzNfrUS3sCicNo
-  4. Majboor — Sheheryar Rehan, Zoha Waseem (2:25) | https://open.spotify.com/track/0lp3WWhjxFVUht81AQmWX8
-  5. Dil Ibaadat — Pritam, KK, Sayeed Quadri (5:29) | https://open.spotify.com/track/3Kl8p2PxVf8eAayLwTxOIm
-  6. Saiyaara (From "Saiyaara") — Tanishk Bagchi, Faheem Abdullah, Arslan Nizami, Irshad Kamil (6:10) | https://open.spotify.com/track/1D35BJlymlh6OLD75WupSF
-  7. Gehra Hua (From "Dhurandhar") — Shashwat Sachdev, Arijit Singh, Irshad Kamil, Armaan Khan (6:02) | https://open.spotify.com/track/0Y6YW1552df031DjV8qBHv
-  8. Kashish — Ashish Bhatia, Omkar Singh, Kashish Ratnani (3:13) | https://open.spotify.com/track/3anHs4ijBd3Iw0E0fBPwtH
-  9. Bairan — Banjaare (2:30) | https://open.spotify.com/track/0RsH8g8DxdYZgdGcod5I36
-  10. Barsaat — Banjaare, Roni (3:05) | https://open.spotify.com/track/0DpUQ3mpAGy3bYsEKVy6t5
-  11. Khat — Navjot Ahuja (4:56) | https://open.spotify.com/track/3gixnmepHSsyAuho34rprN
-  12. Crazy4U — Kunwarr, Dishant (2:00) | https://open.spotify.com/track/2bvTF18ny11LZOz0uRuOEq
-  13. Sitaare (From "Ikkis") — Arijit Singh, Sachin-Jigar, Amitabh Bhattacharya (4:02) | https://open.spotify.com/track/6WlARP6h4CDVOcY386wW0W
-  14. Humnava Mere — Jubin Nautiyal, Rocky - Shiv, Manoj Muntashir, Rocky Khanna (5:28) | https://open.spotify.com/track/0loZn1c5heXie7OAtvK6nH
-  15. Pyar Ki Si — Nanku, Lambo Drive (3:12) | https://open.spotify.com/track/3hOTeF8NEeL1rQjt4QNXbE
-  16. Teri Jhuki Nazar — Pritam, Shafqat Amanat Ali, Sayeed Quadri (4:39) | https://open.spotify.com/track/3beYHVCFKzbdNjJqjKeYpM
-  17. Kho Gaye — Taaruk Raina, Mismatched - Cast (3:17) | https://open.spotify.com/track/2QophXhN2Ls2URfoPmiviC
-  18. Tu Rehnuma — Laqshay Kapoor, Samay, Harsh Kargeti, Snipr (3:06) | https://open.spotify.com/track/52NZDQHctUWcoa5MvgoTru
-  19. Meri Zindagi Hai Tu — Asim Azhar, Sabri Sisters (3:46) | https://open.spotify.com/track/5RYXTC4G3RYYP6pUmaF6s2
-  20. Inaam — Anuv Jain (4:17) | https://open.spotify.com/track/52Zf1kNdojgRkkw39O6vwl
-  21. Ishq Samajh Paaye (From "Between Distances") — Aditya Rikhari, Shikhar Saxena (3:00) | https://open.spotify.com/track/1ky5Em7ZrvZptBPEjP0k94
-  22. O Sanam — Akhil Sachdeva (4:25) | https://open.spotify.com/track/7HuuShTJs1tf6rFLDElyik
-  23. Regardless — Asim Azhar (3:44) | https://open.spotify.com/track/1N5IwvKPg7PZeGi9Pvzvdo
-  24. Tere Ishq Ki Baarish Mein — Rishabh Srivastava, Ankit Tiwari, Shivangi Bhayana, Laado Suwalka (4:29) | https://open.spotify.com/track/0TCSiczaAqLT93aZYQwQd3
-  25. Teri Nazron Ke Sadke — Wajhi Farooki, Tarun Sharma (1:54) | https://open.spotify.com/track/414uxAydKb9dynUYwnVP4j
-  26. Tere Bina — Arijit Singh, Aakanksha Sharma, Asad Khan (4:11) | https://open.spotify.com/track/7cUrwphEOX2DmLhcacj7Lr
-  27. Rangeen | Coke Studio Nu.WAV — Hasan Raheem, Izzchughtai, Umair (3:41) | https://open.spotify.com/track/7cO7GWk6vUGNcAUXMJ2Bdj
-  28. Pia — Mitraz, Anmol A (3:02) | https://open.spotify.com/track/7vdFTMJJeFUDIHIbOwy3vH
-  29. Sirf Tum — Darshan Raval, Youngveer (3:43) | https://open.spotify.com/track/002bbcLaFvPK9NatMZJzLI
-  30. Guzarish — Satinder Sartaaj (4:48) | https://open.spotify.com/track/45Gi7lLR8VI4hFyPeJpxH3
-  31. Alfaaz — Hamza Malik, Zain Zohaib (3:04) | https://open.spotify.com/track/0tW2gwaRzFQQrgr2UCO56G
-  32. reha - Acoustic — Vanshh (3:42) | https://open.spotify.com/track/4d0AfiCdWNrTFohnNPMCYo
-  33. Parindon Sa — Ishaan Nigam, Shubham Agrawal (3:12) | https://open.spotify.com/track/3FkIN7Ww7bBErJH1rhwMyF
-  34. Yaara Ve — Aman Bhau, Niharika Bhau (2:48) | https://open.spotify.com/track/7vRw2naV5xVNkGNSTyLlMb
-  35. Aankhein — Navjot Ahuja (5:15) | https://open.spotify.com/track/0Y0qi12uVrC1aTvZ0edihf
-  36. Kaise Kahoon — Prateeksha Srivastava, Trosk, Akarsh Shetty (2:48) | https://open.spotify.com/track/6qlZ1V2PSqcS7QrdJ6GpH0
-  37. Kinni Soni — Darshan Raval (4:01) | https://open.spotify.com/track/3PBOmHjLtrPcc6GU3jWu0v
-  38. Lihaaz — Abhijeet Srivastava, Shayra Apoorva, Samyak Prasana (2:58) | https://open.spotify.com/track/7F7eGanKKwcaAjhdaRZQNe
-  39. Naal Naal Ve — Darshan Raval, Suvarna Tiwari (3:07) | https://open.spotify.com/track/5aUOygL3OxeuSfpDXkUcVf
-  40. Bas Tera Pyaar Hai - From "Deva" — Vishal Mishra, Pratiksha Kale, Raj Shekhar (3:27) | https://open.spotify.com/track/5P9Z8zARUe3SjDSCGsbZi5
-  41. Sadiyan - I-Popstar: Vol. 1 — Abhijay Sharma (3:29) | https://open.spotify.com/track/2CoWmo3eVb0QCyikAvWmc0
+## 1. Sleepless Melodies
+- Dedicated Page: https://spotify.himanshuchandelkar.in/playlist/sleepless-melodies
+- Spotify URL: https://open.spotify.com/playlist/7CvcPA6aLlHwKaJyhx2GFq
+- Category: Mood
+- Mood / Chapter: night
+- Year: 2026
+- Tracks: 27 (1h 32m)
+- Featured Artists: Darshan Raval, Youngveer, Prateeksha Srivastava, Akarsh Shetty, Pritam, KK, Sayeed Quadri, Navjot Ahuja, Trosk, Vanshh
+- Description: songs to keep you company until morning.
+- Liner Notes: Synced directly from Spotify (Public playlist).
+
+### Tracklist
+1. Aankhein — Navjot Ahuja (5:15) | https://open.spotify.com/track/0Y0qi12uVrC1aTvZ0edihf
+2. Sirf Tum — Darshan Raval, Youngveer (3:43) | https://open.spotify.com/track/002bbcLaFvPK9NatMZJzLI
+3. Kaise Kahoon — Prateeksha Srivastava, Trosk, Akarsh Shetty (2:48) | https://open.spotify.com/track/6qlZ1V2PSqcS7QrdJ6GpH0
+4. reha — Vanshh (3:44) | https://open.spotify.com/track/0TZYCYJyaJJivCPlQ43I9N
+5. SAAWALI — Saahel (2:40) | https://open.spotify.com/track/4Fr72bmq08t2mL0Ad66i03
+6. Lihaaz — Abhijeet Srivastava, Shayra Apoorva, Samyak Prasana (2:58) | https://open.spotify.com/track/7F7eGanKKwcaAjhdaRZQNe
+7. Pehla Lafz — rohansbed (3:25) | https://open.spotify.com/track/5smEWOM2zbcvTi9J7xR53q
+8. Mulaqatein — Prateeksha Srivastava, Akarsh Shetty (4:03) | https://open.spotify.com/track/2zbpyEEnlgyY1lVWjt1NOM
+9. Naal Naal Ve — Darshan Raval, Suvarna Tiwari (3:07) | https://open.spotify.com/track/5aUOygL3OxeuSfpDXkUcVf
+10. Masoom — Farhan Khan, Mujtaba Aziz Naza, Mr. Doss (2:58) | https://open.spotify.com/track/2J3lhANOlozP1MOSAP6qbN
+11. Jhalak — Naam Sujal, Aanchal Tyagi, Hiten (2:14) | https://open.spotify.com/track/23fZaeHn6gxiJGYY2nXOjn
+12. Tum Se Tum Tak — Niyam (2:37) | https://open.spotify.com/track/4uAQEXmgvtEDKQgeyYrlUd
+13. Barsaat Lagdi Ae — Darshan Raval, Simran Choudhary, Youngveer (3:06) | https://open.spotify.com/track/7xbRQfVgKHGyp5grJErFop
+14. Chann (Ranjha Jogiya [From "Udta Teer"]) — Sachin-Jigar, Arijit Singh, Amitabh Bhattacharya (3:37) | https://open.spotify.com/track/2oxJR1QaLRhLMDVZGhf2y2
+15. Jaadu — Darshan Raval, Youngveer (3:34) | https://open.spotify.com/track/1naQotUFUSddNWbGsd6kRi
+16. Deewana — Darshan Raval (4:21) | https://open.spotify.com/track/6uH1jnh2rmKJI6oC00kXMI
+17. Voicenote — Hrjs, Saaheal, Sparsh Dangwal (3:02) | https://open.spotify.com/track/3iD4dcOsXTiQH3qau7luyA
+18. Madira — Hardik Bhardwaj, Scxtch (2:43) | https://open.spotify.com/track/0gd6kkqD3RY2VDw85fsO6B
+19. Dil Ibaadat — Pritam, KK, Sayeed Quadri (5:29) | https://open.spotify.com/track/3Kl8p2PxVf8eAayLwTxOIm
+20. Jiyara — Kushagra, Vampire (2:45) | https://open.spotify.com/track/56qV2PcQkOp6wdBw2b5vDE
+21. Khayalon Mein — RIJJJ, trapthatflow (5:19) | https://open.spotify.com/track/4Mhl7JRldlAY7hGPp3k274
+22. Tum Bin — Asad Khan Niazi, Jayyke (3:26) | https://open.spotify.com/track/1DoR69qvFOoDvgqsuDotxA
+23. Lay Jaa — Keshav Tyohar (3:04) | https://open.spotify.com/track/0sfGeb11ou2BUzctbJaJgG
+24. Khaali — Abeer Chopra, Arav Dhawan (2:39) | https://open.spotify.com/track/2Ez8HGMO4FjD18PW5saEAL
+25. Mehak — Kartik, ABS (2:30) | https://open.spotify.com/track/6gspHdgzQ4VEiMRL99RH1u
+26. Adaa — Shashwat Dixit (2:03) | https://open.spotify.com/track/4sKvP08Y0SHCpDHrcB53UF
+27. Labon Ko — Pritam, KK, Sayeed Quadri (5:41) | https://open.spotify.com/track/5WncH5iZ5GFlnXm7jKEXVP
 
 ---
 
-## 3. Feel Acoustic
-- **Category**: Genre (`Acoustic`)
-- **Spotify URL**: https://open.spotify.com/playlist/4IsPbzKlhBpWNdC4UiG4yP
-- **Description**: Stripped-back Hindi and Urdu acoustic sessions curated by Himanshu Chandelkar.
-- **Tracks (16)**:
-  1. Baarish Mein Phir - Acoustic — Saahel (3:01) | https://open.spotify.com/track/0R0SrnCwc9cSZIgS7lqtRp
-  2. Alfaaz - Acoustic — Hamza Malik, Zain Zohaib, Atif Khan (3:55) | https://open.spotify.com/track/3OyVrKvDdLQ0RmYTjZBYSt
-  3. Sawaal - Acoustic — Abhijeet Srivastava, Siddhant Bhosle, Shayra Apoorva (2:32) | https://open.spotify.com/track/48kssygVRzLEGi5J6jOMNv
-  4. Jhol - Acoustic — Maanu, Annural Khalid, Abdullah Siddiqui, Asfand (4:37) | https://open.spotify.com/track/0PEuyBK2QecLeuUB7LZM41
-  5. Hale Dil (Acoustic) — Harshit Saxena, Sayeed Quadri (5:00) | https://open.spotify.com/track/1EcxN9S72CIh274mLG56Fc
-  6. Majboor - Unplugged — Sheheryar Rehan, Zoha Waseem (2:33) | https://open.spotify.com/track/2g0EhuUsi384ZOK16iUGuc
-  7. Paro — Aditya Rikhari, UNPLG'd (1:10) | https://open.spotify.com/track/6nRGPf5tpeJtKpXZO5cgIT
-  8. Ehsaas - Acoustic — Faheem Abdullah, UNPLG'd, saani (1:23) | https://open.spotify.com/track/1ZFWIJZyYvsOhN2yMC9Cca
-  9. Mere Sohneya Acoustic (From "T-Series Acoustics") — Sachet Tandon, Parampara Tandon, Sachet-Parampara (3:16) | https://open.spotify.com/track/1N1MYLSWiLfLxOQW8tFofM
-  10. Jo Tu Na Mila - Acoustic — Asim Azhar (3:57) | https://open.spotify.com/track/0TyyNe2BGZ5UOUzSGT4pP2
-  11. Humdum - Acoustic — Aditya Rikhari (1:16) | https://open.spotify.com/track/6jENFh6ZLZi1JAr82WKRBr
-  12. Aisa Hai Ye Pyaar - Acoustic Version — Sagnik Kolay, Hansika Pareek, Priyankit Jaiswal (1:06) | https://open.spotify.com/track/3MlmdXes1JklbQZxnSfGS3
-  13. Akhiyaan - Acoustic — Mitraz (2:41) | https://open.spotify.com/track/1SNyBQ0NOMn4kZaTF9jsJp
-  14. Paro - 2am Version — Aditya Rikhari (1:28) | https://open.spotify.com/track/5mfiLyAEx8OKwb9L7LY27T
-  15. Piche Tere (Acoustic) — Kunwarr (2:11) | https://open.spotify.com/track/5oKhAZRcFOmM8mDaXF690V
-  16. reha - Acoustic — Vanshh (3:42) | https://open.spotify.com/track/4d0AfiCdWNrTFohnNPMCYo
+## 2. POV: Missing Her At 3Am
+- Dedicated Page: https://spotify.himanshuchandelkar.in/playlist/pov-missing-her-at-3am
+- Spotify URL: https://open.spotify.com/playlist/2A43QHqniMRnRXx6Z9JrAG
+- Category: Mood
+- Mood / Chapter: night
+- Year: 2026
+- Tracks: 47 (2h 35m)
+- Featured Artists: Suyash, AviVerse, Avinash Kumar, Abhishek Shukla, ABS, Danny, Aditya Rikhari, Navjot Ahuja, Anumita Nadesan, Niyam
+- Description: it’s 3:00 am, the room is dark, the world is asleep, and you're stuck in a loop of memories you can't replay in real life. slow hindi indie, soft urdu acoustics, and late-night longing.
+- Liner Notes: Synced directly from Spotify (Public playlist).
+
+### Tracklist
+1. Aankhein — Navjot Ahuja (5:15) | https://open.spotify.com/track/0Y0qi12uVrC1aTvZ0edihf
+2. Khwaab — Anumita Nadesan (2:58) | https://open.spotify.com/track/0iEdt7cayQ2XbicDeWFztj
+3. Dekha Hi Nahi — Osho Jain (3:41) | https://open.spotify.com/track/5zK7gzWMZlT4TUf2iN2Wjw
+4. Baklava — Danny, Suyash, ZAYL (1:49) | https://open.spotify.com/track/0zriRZdVIwKBjkRhNpX4ei
+5. Tum Se Tum Tak — Niyam (2:37) | https://open.spotify.com/track/4uAQEXmgvtEDKQgeyYrlUd
+6. Iraada — Niyam (4:20) | https://open.spotify.com/track/1vtoDOyIB1CxhbhHgw83uu
+7. Barsaat — Banjaare, Roni (3:05) | https://open.spotify.com/track/0DpUQ3mpAGy3bYsEKVy6t5
+8. Dil Sukoon — Third Fret, HAVI (4:08) | https://open.spotify.com/track/4osxhIuTdjbH6KMasdHRQF
+9. Berang — AviVerse, Avinash Kumar, Abhishek Shukla, ABS (2:45) | https://open.spotify.com/track/1F453yHbGot5pUjAPKYc77
+10. Khat — Navjot Ahuja (4:56) | https://open.spotify.com/track/3gixnmepHSsyAuho34rprN
+11. Kankaan — Haavi (2:54) | https://open.spotify.com/track/2ztRxRCLjEnfTbPB5GoaWJ
+12. Sahiba — Aditya Rikhari (3:10) | https://open.spotify.com/track/0eLtIxPRNJfsmehITZ1qaJ
+13. Jaan Nisar — Suyash, Danny, Prateeksha Srivastava, vivasvan (2:39) | https://open.spotify.com/track/4VRCFJuM93O7XU8oppf2w2
+14. Sathiyaa — AviVerse, Avinash Kumar, Abhishek Shukla, ABS (4:06) | https://open.spotify.com/track/5rlLoAWmckKh5XYVvvucnN
+15. Bairaagi — SINASH (3:14) | https://open.spotify.com/track/57zCxL1K0LeFo0q2g7vMCM
+16. Rehna Hai — Sanjana Devarajan (2:43) | https://open.spotify.com/track/1L1aRDypeV37UiqKrzmQVu
+17. Tere Bin — AviVerse, Avinash Kumar, Abhishek Shukla, ABS (3:15) | https://open.spotify.com/track/6UJUECUvWw73knm62Mrr4s
+18. Zulfein — Mehul Mahesh, Dj AYnik (3:18) | https://open.spotify.com/track/6GK02ZOmn7hzEOWVc4YfwC
+19. Dil Aaya — AviVerse, Avinash Kumar, Abhishek Shukla, ABS (2:55) | https://open.spotify.com/track/71E6tbvXHNg3A5zsvW241U
+20. Yahin Guzaar Doon — Amaal Mallik, Shreya Ghoshal, Kunaal Vermaa (4:33) | https://open.spotify.com/track/581QL3x7Cfw1RNqZe0OPfC
+21. Keh De — Suyash, vivasvan (2:58) | https://open.spotify.com/track/3Fl8GfKgXR0tDN8P0nhKuW
+22. Dariaa — Danny, Suyash (2:33) | https://open.spotify.com/track/1IIK5l7cDgwNeaDSqzkqPe
+23. Rasmein — Anmol A (2:38) | https://open.spotify.com/track/7N2OHJtXIydJUo1lHQDdm9
+24. Parindon Sa — Ishaan Nigam, Shubham Agrawal (3:12) | https://open.spotify.com/track/3FkIN7Ww7bBErJH1rhwMyF
+25. Kehende Mere — Anmol A (2:28) | https://open.spotify.com/track/0gXyQJrN3mo7IBgNU1G84p
+26. Yaara Ve — Aman Bhau, Niharika Bhau (2:48) | https://open.spotify.com/track/7vRw2naV5xVNkGNSTyLlMb
+27. Gustakh Dil — Izhaar (2:27) | https://open.spotify.com/track/0Y21NIdWYMo3B3iIiJ3g25
+28. Ghar — Amrit (3:47) | https://open.spotify.com/track/6Gb97rD9AxFksiglZjJb6Y
+29. Promises — Iqlipse Nova, Vaibhav Pani (2:49) | https://open.spotify.com/track/1M8sf6fVgEgOY1vuEU0CoR
+30. SHARMEELI — Frappe Ash, toorjo dey (2:10) | https://open.spotify.com/track/3a0cGrLF6Ac1QqG3PCoIDY
+31. sunn — Anumita Nadesan, sudan (1:34) | https://open.spotify.com/track/1QHGcbicgTKrCk3BXzHgyu
+32. Rangreza — Anuj Rehan, Ananya Sharma, Amit Verma (2:34) | https://open.spotify.com/track/2yqzP1gok7VS5TRwzFuPae
+33. Ranjha — Noor Chahal (2:46) | https://open.spotify.com/track/7xbKboQNFZR3A4unBPmYaJ
+34. Deewane — Navaan Sandhu, Bir, Daaku (3:26) | https://open.spotify.com/track/0S4PcH3EYQYIeLs6nLOpF1
+35. Sirf Tum — Darshan Raval, Youngveer (3:43) | https://open.spotify.com/track/002bbcLaFvPK9NatMZJzLI
+36. Ishq Samajh Paaye (From "Between Distances") — Aditya Rikhari, Shikhar Saxena (3:00) | https://open.spotify.com/track/1ky5Em7ZrvZptBPEjP0k94
+37. Kho Gaye — Taaruk Raina, Mismatched - Cast (3:17) | https://open.spotify.com/track/2QophXhN2Ls2URfoPmiviC
+38. Inaam — Anuv Jain (4:17) | https://open.spotify.com/track/52Zf1kNdojgRkkw39O6vwl
+39. Sawaal — Abhijeet Srivastava, Siddhant Bhosle, Shayra Apoorva (3:31) | https://open.spotify.com/track/7FfCxoiaShMahjnHEGLGNu
+40. Zulfe — Saahel, Trosk (2:39) | https://open.spotify.com/track/5Jr6BVsaP2w8YgkFxobTYf
+41. Tumhe Kitna Pyaar Karte (From "Bawaal") — Mithoon, Arijit Singh, Manoj Muntashir (5:05) | https://open.spotify.com/track/03hJuEQpEQERrHpjcXKWzJ
+42. Adhoora — Aanchal Tyagi, Madhur Sharma (3:54) | https://open.spotify.com/track/0PrdTQ8dyxLVeOk1Hy9ytk
+43. Tere Ishq Ki Baarish Mein — Rishabh Srivastava, Ankit Tiwari, Shivangi Bhayana, Laado Suwalka (4:29) | https://open.spotify.com/track/0TCSiczaAqLT93aZYQwQd3
+44. Deewana — Darshan Raval (4:21) | https://open.spotify.com/track/6uH1jnh2rmKJI6oC00kXMI
+45. Suroor — Aditya Rikhari, Rochak Kohli, Gurpreet Saini, Lijo George (3:05) | https://open.spotify.com/track/5gFi3tVdaTSsz0OEmMpMrj
+46. Nazar Lagi — Goldie Sohel, Asees Kaur (3:27) | https://open.spotify.com/track/3MC7xAf4DcyWYnYfU933rj
+47. Ishq — Faheem Abdullah, Rauhan Malik, Amir Ameer (3:44) | https://open.spotify.com/track/1hlbywc8Jhl1FFqJxAMabE
+
+---
+
+## 3. Vibes
+- Dedicated Page: https://spotify.himanshuchandelkar.in/playlist/vibes
+- Spotify URL: https://open.spotify.com/playlist/0SfIydLfI3PtFT1Wrm2O89
+- Category: Mood
+- Mood / Chapter: favorite
+- Year: 2026
+- Tracks: 48 (2h 58m)
+- Featured Artists: Arijit Singh, Darshan Raval, Asim Azhar, Jubin Nautiyal, Badshah, Pritam, Sayeed Quadri, Irshad Kamil, Banjaare, Navjot Ahuja
+- Description: If you know,you know. If you don’t, just press play
+- Liner Notes: Synced directly from Spotify (Public playlist).
+
+### Tracklist
+1. Barbaad (From "Saiyaara") — The Rish, Jubin Nautiyal (5:57) | https://open.spotify.com/track/7Csa4PStpuYIfUqNMKQ4V8
+2. Aarzu (with Asim Azhar) — Asim Azhar, Noor, Khan, Madhurxo (3:05) | https://open.spotify.com/track/1GnZH0wek1fkGCQnUsK6D0
+3. Ban Ja Tu — Charan Preet, Badshah (3:48) | https://open.spotify.com/track/1USl5qs5IzNfrUS3sCicNo
+4. Majboor — Sheheryar Rehan, Zoha Waseem (2:25) | https://open.spotify.com/track/0lp3WWhjxFVUht81AQmWX8
+5. Dil Ibaadat — Pritam, KK, Sayeed Quadri (5:29) | https://open.spotify.com/track/3Kl8p2PxVf8eAayLwTxOIm
+6. Saiyaara (From "Saiyaara") — Tanishk Bagchi, Faheem Abdullah, Arslan Nizami, Irshad Kamil (6:10) | https://open.spotify.com/track/1D35BJlymlh6OLD75WupSF
+7. Gehra Hua (From "Dhurandhar") — Shashwat Sachdev, Arijit Singh, Irshad Kamil, Armaan Khan (6:02) | https://open.spotify.com/track/0Y6YW1552df031DjV8qBHv
+8. Kashish — Ashish Bhatia, Omkar Singh, Kashish Ratnani (3:13) | https://open.spotify.com/track/3anHs4ijBd3Iw0E0fBPwtH
+9. Bairan — Banjaare (2:30) | https://open.spotify.com/track/0RsH8g8DxdYZgdGcod5I36
+10. Barsaat — Banjaare, Roni (3:05) | https://open.spotify.com/track/0DpUQ3mpAGy3bYsEKVy6t5
+11. Khat — Navjot Ahuja (4:56) | https://open.spotify.com/track/3gixnmepHSsyAuho34rprN
+12. Crazy4U — Kunwarr, Dishant (2:00) | https://open.spotify.com/track/2bvTF18ny11LZOz0uRuOEq
+13. Sitaare (From "Ikkis") — Arijit Singh, Sachin-Jigar, Amitabh Bhattacharya (4:02) | https://open.spotify.com/track/6WlARP6h4CDVOcY386wW0W
+14. Humnava Mere — Jubin Nautiyal, Rocky - Shiv, Manoj Muntashir, Rocky Khanna (5:28) | https://open.spotify.com/track/0loZn1c5heXie7OAtvK6nH
+15. Pyar Ki Si — Nanku, Lambo Drive (3:12) | https://open.spotify.com/track/3hOTeF8NEeL1rQjt4QNXbE
+16. Teri Jhuki Nazar — Pritam, Shafqat Amanat Ali, Sayeed Quadri (4:39) | https://open.spotify.com/track/3beYHVCFKzbdNjJqjKeYpM
+17. Kho Gaye — Taaruk Raina, Mismatched - Cast (3:17) | https://open.spotify.com/track/2QophXhN2Ls2URfoPmiviC
+18. Tu Rehnuma — Laqshay Kapoor, Samay, Harsh Kargeti, Snipr (3:06) | https://open.spotify.com/track/52NZDQHctUWcoa5MvgoTru
+19. Meri Zindagi Hai Tu — Asim Azhar, Sabri Sisters (3:46) | https://open.spotify.com/track/5RYXTC4G3RYYP6pUmaF6s2
+20. Inaam — Anuv Jain (4:17) | https://open.spotify.com/track/52Zf1kNdojgRkkw39O6vwl
+21. Ishq Samajh Paaye (From "Between Distances") — Aditya Rikhari, Shikhar Saxena (3:00) | https://open.spotify.com/track/1ky5Em7ZrvZptBPEjP0k94
+22. O Sanam — Akhil Sachdeva (4:25) | https://open.spotify.com/track/7HuuShTJs1tf6rFLDElyik
+23. Regardless — Asim Azhar (3:44) | https://open.spotify.com/track/1N5IwvKPg7PZeGi9Pvzvdo
+24. Tere Ishq Ki Baarish Mein — Rishabh Srivastava, Ankit Tiwari, Shivangi Bhayana, Laado Suwalka (4:29) | https://open.spotify.com/track/0TCSiczaAqLT93aZYQwQd3
+25. Teri Nazron Ke Sadke — Wajhi Farooki, Tarun Sharma (1:54) | https://open.spotify.com/track/414uxAydKb9dynUYwnVP4j
+26. Tere Bina — Arijit Singh, Aakanksha Sharma, Asad Khan (4:11) | https://open.spotify.com/track/7cUrwphEOX2DmLhcacj7Lr
+27. Rangeen | Coke Studio Nu.WAV — Hasan Raheem, Izzchughtai, Umair (3:41) | https://open.spotify.com/track/7cO7GWk6vUGNcAUXMJ2Bdj
+28. Pia — Mitraz, Anmol A (3:02) | https://open.spotify.com/track/7vdFTMJJeFUDIHIbOwy3vH
+29. Sirf Tum — Darshan Raval, Youngveer (3:43) | https://open.spotify.com/track/002bbcLaFvPK9NatMZJzLI
+30. Guzarish — Satinder Sartaaj (4:48) | https://open.spotify.com/track/45Gi7lLR8VI4hFyPeJpxH3
+31. Alfaaz — Hamza Malik, Zain Zohaib (3:04) | https://open.spotify.com/track/0tW2gwaRzFQQrgr2UCO56G
+32. reha - Acoustic — Vanshh (3:42) | https://open.spotify.com/track/4d0AfiCdWNrTFohnNPMCYo
+33. Parindon Sa — Ishaan Nigam, Shubham Agrawal (3:12) | https://open.spotify.com/track/3FkIN7Ww7bBErJH1rhwMyF
+34. Yaara Ve — Aman Bhau, Niharika Bhau (2:48) | https://open.spotify.com/track/7vRw2naV5xVNkGNSTyLlMb
+35. Aankhein — Navjot Ahuja (5:15) | https://open.spotify.com/track/0Y0qi12uVrC1aTvZ0edihf
+36. Kaise Kahoon — Prateeksha Srivastava, Trosk, Akarsh Shetty (2:48) | https://open.spotify.com/track/6qlZ1V2PSqcS7QrdJ6GpH0
+37. Kinni Soni — Darshan Raval (4:01) | https://open.spotify.com/track/3PBOmHjLtrPcc6GU3jWu0v
+38. Lihaaz — Abhijeet Srivastava, Shayra Apoorva, Samyak Prasana (2:58) | https://open.spotify.com/track/7F7eGanKKwcaAjhdaRZQNe
+39. Naal Naal Ve — Darshan Raval, Suvarna Tiwari (3:07) | https://open.spotify.com/track/5aUOygL3OxeuSfpDXkUcVf
+40. Bas Tera Pyaar Hai - From "Deva" — Vishal Mishra, Pratiksha Kale, Raj Shekhar (3:27) | https://open.spotify.com/track/5P9Z8zARUe3SjDSCGsbZi5
+41. Sadiyan - I-Popstar: Vol. 1 — Abhijay Sharma (3:29) | https://open.spotify.com/track/2CoWmo3eVb0QCyikAvWmc0
+42. Shayar — Prabhakar Raj, LarkZ, Shubham J (4:07) | https://open.spotify.com/track/0qrAOhVXubfyAnMpurwfFS
+43. Jhalak — Naam Sujal, Aanchal Tyagi, Hiten (2:14) | https://open.spotify.com/track/23fZaeHn6gxiJGYY2nXOjn
+44. Barsaat Lagdi Ae — Darshan Raval, Simran Choudhary, Youngveer (3:06) | https://open.spotify.com/track/7xbRQfVgKHGyp5grJErFop
+45. Nazar Lagi — Goldie Sohel, Asees Kaur (3:27) | https://open.spotify.com/track/3MC7xAf4DcyWYnYfU933rj
+46. Inaam (Ft. Badshah) — Jasleen Royal, Badshah, Ansh Chahal (2:58) | https://open.spotify.com/track/5haZbtveqI9v1svcc5IDx6
+47. Zulfe — Saahel, Trosk (2:39) | https://open.spotify.com/track/5Jr6BVsaP2w8YgkFxobTYf
+48. Tumhe Kitna Pyaar Karte (From "Bawaal") — Mithoon, Arijit Singh, Manoj Muntashir (5:05) | https://open.spotify.com/track/03hJuEQpEQERrHpjcXKWzJ
+
+---
+
+## 4. Manifesting Her
+- Dedicated Page: https://spotify.himanshuchandelkar.in/playlist/manifesting-her
+- Spotify URL: https://open.spotify.com/playlist/16BUVUBOv3Fn7UFvVWYOYL
+- Category: Mood
+- Mood / Chapter: delusional
+- Year: 2026
+- Tracks: 28 (1h 54m)
+- Featured Artists: Arijit Singh, Abhijeet Srivastava, Shayra Apoorva, Vishal Mishra, Sachin-Jigar, Amitabh Bhattacharya, Irshad Kamil, Pritam, KK, Sayeed Quadri
+- Description: she doesn’t know it yet, but she’s mine
+- Liner Notes: Synced directly from Spotify (Public playlist).
+
+### Tracklist
+1. Chann (Ranjha Jogiya [From "Udta Teer"]) — Sachin-Jigar, Arijit Singh, Amitabh Bhattacharya (3:37) | https://open.spotify.com/track/2oxJR1QaLRhLMDVZGhf2y2
+2. Mera Pyar Tera Pyar (From "Jalebi") — Jeet Gannguli, Arijit Singh (4:35) | https://open.spotify.com/track/68PgU2ZNdfWS5EZDchvXo4
+3. Rehbara — Abhijeet Srivastava, Shayra Apoorva (2:53) | https://open.spotify.com/track/1q82k8tuu1t6t8H8zHMqWs
+4. Enna Sona — A.R. Rahman, Arijit Singh (3:33) | https://open.spotify.com/track/6bdpj89aYEBjhpsenXAsmO
+5. reha — Vanshh (3:44) | https://open.spotify.com/track/0TZYCYJyaJJivCPlQ43I9N
+6. Khat — Navjot Ahuja (4:56) | https://open.spotify.com/track/3gixnmepHSsyAuho34rprN
+7. Sawaal — Abhijeet Srivastava, Siddhant Bhosle, Shayra Apoorva (3:31) | https://open.spotify.com/track/7FfCxoiaShMahjnHEGLGNu
+8. Apna Bana Le — Sachin-Jigar, Arijit Singh, Amitabh Bhattacharya (4:21) | https://open.spotify.com/track/5bQ6oDLqvw8tywmnSmwEyL
+9. Gehra Hua — Shashwat Sachdev, Arijit Singh, Irshad Kamil, Armaan Khan (6:02) | https://open.spotify.com/track/5MCbGWnNLLjoHpbDO3BOgi
+10. Kaise Hua (From "Kabir Singh") — Vishal Mishra, Manoj Muntashir (3:54) | https://open.spotify.com/track/1y1rQTkWmrZdJmjwuK07GC
+11. Tum Ho Toh (From "Saiyaara") — Vishal Mishra, Hansika Pareek, Raj Shekhar (5:18) | https://open.spotify.com/track/6G8vN5EUtcDxOXOXadF6kp
+12. Dil Ibaadat — Pritam, KK, Sayeed Quadri (5:29) | https://open.spotify.com/track/3Kl8p2PxVf8eAayLwTxOIm
+13. Soni Soni (From "Ishq Vishk Rebound") — Darshan Raval, Jonita Gandhi, Rochak Kohli, Gurpreet Saini (2:56) | https://open.spotify.com/track/36N5awamOX6XX5pQn3aFXZ
+14. Janiye (from the Netflix Film "Chor Nikal Ke Bhaga") — Vishal Mishra, Rashmeet Kaur (3:43) | https://open.spotify.com/track/0645eBDehHcqfiF15hscQV
+15. Aaj Se Teri — Amit Trivedi, Arijit Singh (5:12) | https://open.spotify.com/track/0EwRpK9wY6lHfcJSt82w4x
+16. Deewana Kar Raha Hai — Javed Ali (5:38) | https://open.spotify.com/track/2tva3nN2kQhBjHMC7Zlty6
+17. Khayalon Mein — RIJJJ, trapthatflow (5:19) | https://open.spotify.com/track/4Mhl7JRldlAY7hGPp3k274
+18. Dilruba Dilnasheen — Rito Riba, Siddhant Kaushal (2:53) | https://open.spotify.com/track/3ZhV3K4tmdYofyLKPS5KqF
+19. Jogan Piya — ZelliX (3:37) | https://open.spotify.com/track/1ptrvVtWNBG3ew0y24VadJ
+20. Tum Bin — Asad Khan Niazi, Jayyke (3:26) | https://open.spotify.com/track/1DoR69qvFOoDvgqsuDotxA
+21. Humsafar (From "Saiyaara") — Sachet-Parampara, Sachet Tandon, Parampara Tandon, Irshad Kamil, Prashant Pandey (5:22) | https://open.spotify.com/track/0OLTYqD8FpjkLsxJmdWmgi
+22. Aashiqui Aa Gayi — Mithoon, Arijit Singh (4:20) | https://open.spotify.com/track/7Bnc9gWHdjZAmjSuTY42CJ
+23. Kaafi Hai Na (From "Musafir Cafe") — Garvit - Priyansh, Priyansh Srivastava, Jonita Gandhi, Garvit Soni, Aniket Shukla (3:15) | https://open.spotify.com/track/0PKLIjYe9K78lky2LxUz2P
+24. Glow — Kushagra, Showkidd (2:47) | https://open.spotify.com/track/4tn4VfTaX3KIoyKjQLYuWp
+25. Lihaaz — Abhijeet Srivastava, Shayra Apoorva, Samyak Prasana (2:58) | https://open.spotify.com/track/7F7eGanKKwcaAjhdaRZQNe
+26. Love Note — Faizan, RYDM (2:24) | https://open.spotify.com/track/1p89rzGhwdvgJoO6JnkSMn
+27. Kashish — Ashish Bhatia, Omkar Singh, Kashish Ratnani (3:13) | https://open.spotify.com/track/3anHs4ijBd3Iw0E0fBPwtH
+28. Labon Ko — Pritam, KK, Sayeed Quadri (5:41) | https://open.spotify.com/track/5WncH5iZ5GFlnXm7jKEXVP
+
+---
+
+## 5. Punjabi Heat
+- Dedicated Page: https://spotify.himanshuchandelkar.in/playlist/punjabi-heat
+- Spotify URL: https://open.spotify.com/playlist/0kmXnBqlJYYahQjTvmte4X
+- Category: Genre
+- Mood / Chapter: Punjabi
+- Year: 2026
+- Tracks: 9 (26m)
+- Featured Artists: Karan Aujla, Parmish Verma, Starboy X, Amrinder Gill, Raj Ranjodh, Dr Zeus, Gurlez Akhtar, Prem Dhillon, MixSingh, Shubh
+- Description: Unmatched energy, hard beats, and top-tier Punjabi hits. Handle with care.
+- Liner Notes: Synced directly from Spotify (Public playlist).
+
+### Tracklist
+1. Off Limits — Parmish Verma, Starboy X (2:02) | https://open.spotify.com/track/1PoL7xIHr4nwRGCXeKISbq
+2. Kafka — Amrinder Gill, Raj Ranjodh, Dr Zeus, Gurlez Akhtar (3:12) | https://open.spotify.com/track/36XcwEkWXrE96Mm34d8w66
+3. By Moonlight — Prem Dhillon, MixSingh (3:03) | https://open.spotify.com/track/1JrUeIPXaqe9hzYvI5H2Sr
+4. Mexico — Karan Aujla (3:26) | https://open.spotify.com/track/097AZpnjya5BdD4SGpWzIA
+5. Moves — Shubh (2:40) | https://open.spotify.com/track/53kcU6lCvTptLec1UXacaq
+6. Dekhi Ja — Parmish Verma, Kiran Bajwa, Sickboi (2:26) | https://open.spotify.com/track/6nqPsciIobabijWrBgsIoX
+7. Aujla Szn — Karan Aujla, Mxrci (3:38) | https://open.spotify.com/track/6FA6lEbtWNxknRtaok2Ua4
+8. Jaguar — Sukh-E Muzical Doctorz (2:46) | https://open.spotify.com/track/72IW4kA3JjfTxLhYvreSPc
+9. MF Gabhru! — Karan Aujla, Ikky (3:20) | https://open.spotify.com/track/1jjmRJyc4A8bzH9PlLQdG3
