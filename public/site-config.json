@@ -134,6 +134,13 @@
           "spotifyTrackUrl": "https://open.spotify.com/track/6qlZ1V2PSqcS7QrdJ6GpH0"
         },
         {
+          "id": "tr_fbc3ba89",
+          "title": "reha",
+          "artist": "Vanshh",
+          "duration": "3:44",
+          "spotifyTrackUrl": "https://open.spotify.com/track/0TZYCYJyaJJivCPlQ43I9N"
+        },
+        {
           "id": "tr_9ea8b59b",
           "title": "SAAWALI",
           "artist": "Saahel",
@@ -286,6 +293,13 @@
           "artist": "Shashwat Dixit",
           "duration": "2:03",
           "spotifyTrackUrl": "https://open.spotify.com/track/4sKvP08Y0SHCpDHrcB53UF"
+        },
+        {
+          "id": "tr_ea832f1c",
+          "title": "Labon Ko",
+          "artist": "Pritam, KK, Sayeed Quadri",
+          "duration": "5:41",
+          "spotifyTrackUrl": "https://open.spotify.com/track/5WncH5iZ5GFlnXm7jKEXVP"
         }
       ]
     },
@@ -542,32 +556,11 @@
           "spotifyTrackUrl": "https://open.spotify.com/track/0S4PcH3EYQYIeLs6nLOpF1"
         },
         {
-          "id": "tr_1f30a852",
-          "title": "Naal Naal Ve",
-          "artist": "Darshan Raval, Suvarna Tiwari",
-          "duration": "3:07",
-          "spotifyTrackUrl": "https://open.spotify.com/track/5aUOygL3OxeuSfpDXkUcVf"
-        },
-        {
           "id": "tr_ef5ac95c",
           "title": "Sirf Tum",
           "artist": "Darshan Raval, Youngveer",
           "duration": "3:43",
           "spotifyTrackUrl": "https://open.spotify.com/track/002bbcLaFvPK9NatMZJzLI"
-        },
-        {
-          "id": "tr_722dab15",
-          "title": "Jaadu",
-          "artist": "Darshan Raval, Youngveer",
-          "duration": "3:34",
-          "spotifyTrackUrl": "https://open.spotify.com/track/1naQotUFUSddNWbGsd6kRi"
-        },
-        {
-          "id": "tr_c65bc577",
-          "title": "Karwaan",
-          "artist": "Darshan Raval, Youngveer",
-          "duration": "4:02",
-          "spotifyTrackUrl": "https://open.spotify.com/track/4nZcq85VJy9vTMx7fWDWiB"
         },
         {
           "id": "tr_7159c069",
@@ -638,6 +631,20 @@
           "artist": "Aditya Rikhari, Rochak Kohli, Gurpreet Saini, Lijo George",
           "duration": "3:05",
           "spotifyTrackUrl": "https://open.spotify.com/track/5gFi3tVdaTSsz0OEmMpMrj"
+        },
+        {
+          "id": "tr_870bb699",
+          "title": "Nazar Lagi",
+          "artist": "Goldie Sohel, Asees Kaur",
+          "duration": "3:27",
+          "spotifyTrackUrl": "https://open.spotify.com/track/3MC7xAf4DcyWYnYfU933rj"
+        },
+        {
+          "id": "tr_f899a5a7",
+          "title": "Ishq",
+          "artist": "Faheem Abdullah, Rauhan Malik, Amir Ameer",
+          "duration": "3:44",
+          "spotifyTrackUrl": "https://open.spotify.com/track/1hlbywc8Jhl1FFqJxAMabE"
         }
       ]
     },
@@ -649,7 +656,7 @@
       "year": "2026",
       "description": "If you know,you know. If you don’t, just press play",
       "curatorNote": "Synced directly from Spotify (Public playlist).",
-      "coverUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8469b07d62bddfc33c1e80ec98",
+      "coverUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8469b07d62bddfc33c1e80ec98",
       "spotifyUrl": "https://open.spotify.com/playlist/0SfIydLfI3PtFT1Wrm2O89",
       "featured": false,
       "visible": true,
@@ -1001,7 +1008,7 @@
       "year": "2026",
       "description": "she doesn’t know it yet, but she’s mine",
       "curatorNote": "Synced directly from Spotify (Public playlist).",
-      "coverUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84c55729e44d363dccfd39c985",
+      "coverUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84c55729e44d363dccfd39c985",
       "spotifyUrl": "https://open.spotify.com/playlist/16BUVUBOv3Fn7UFvVWYOYL",
       "featured": true,
       "visible": true,
@@ -1034,6 +1041,13 @@
           "artist": "A.R. Rahman, Arijit Singh",
           "duration": "3:33",
           "spotifyTrackUrl": "https://open.spotify.com/track/6bdpj89aYEBjhpsenXAsmO"
+        },
+        {
+          "id": "tr_d1804f47",
+          "title": "reha",
+          "artist": "Vanshh",
+          "duration": "3:44",
+          "spotifyTrackUrl": "https://open.spotify.com/track/0TZYCYJyaJJivCPlQ43I9N"
         },
         {
           "id": "tr_86e91ba1",
@@ -1181,6 +1195,20 @@
           "artist": "Faizan, RYDM",
           "duration": "2:24",
           "spotifyTrackUrl": "https://open.spotify.com/track/1p89rzGhwdvgJoO6JnkSMn"
+        },
+        {
+          "id": "tr_1b34f77f",
+          "title": "Kashish",
+          "artist": "Ashish Bhatia, Omkar Singh, Kashish Ratnani",
+          "duration": "3:13",
+          "spotifyTrackUrl": "https://open.spotify.com/track/3anHs4ijBd3Iw0E0fBPwtH"
+        },
+        {
+          "id": "tr_53ff2d52",
+          "title": "Labon Ko",
+          "artist": "Pritam, KK, Sayeed Quadri",
+          "duration": "5:41",
+          "spotifyTrackUrl": "https://open.spotify.com/track/5WncH5iZ5GFlnXm7jKEXVP"
         }
       ],
       "slug": ""
@@ -1193,7 +1221,7 @@
       "year": "2026",
       "description": "Unmatched energy, hard beats, and top-tier Punjabi hits. Handle with care.",
       "curatorNote": "Synced directly from Spotify (Public playlist).",
-      "coverUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843b76257035091598aab22736",
+      "coverUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da843b76257035091598aab22736",
       "spotifyUrl": "https://open.spotify.com/playlist/0kmXnBqlJYYahQjTvmte4X",
       "featured": false,
       "visible": true,
