@@ -36,19 +36,19 @@ export const AdminLoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#F4F4F5] flex flex-col justify-between p-6">
+    <div className="min-h-[100dvh] bg-[#050505] text-[#F4F4F5] flex flex-col justify-between p-4 sm:p-6 pb-[max(1rem,env(safe-area-inset-bottom))]">
       <div className="max-w-[1200px] w-full mx-auto">
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="inline-flex items-center gap-2 text-xs sm:text-sm text-zinc-400 hover:text-white transition-colors py-2 cursor-pointer"
+          className="inline-flex items-center gap-2 text-xs sm:text-sm text-zinc-400 hover:text-white transition-colors py-2 min-h-[44px] cursor-pointer max-w-full"
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to {config.brand.domainName}</span>
+          <ArrowLeft className="w-4 h-4 shrink-0" />
+          <span className="truncate">Back to {config.brand.domainName}</span>
         </button>
       </div>
 
-      <div className="w-full max-w-md mx-auto my-auto py-12">
+      <div className="w-full max-w-md mx-auto my-auto py-8 sm:py-12">
         <div className="rounded-2xl border border-zinc-800 bg-[#111113] p-6 sm:p-8 space-y-6">
           <div className="space-y-2">
             <div className="w-10 h-10 rounded-xl border border-zinc-800 bg-zinc-900 flex items-center justify-center text-zinc-200">

@@ -160,7 +160,7 @@ export const ProfilePage: React.FC = () => {
 
       <main className="flex-1">
         {/* Breadcrumb + Split-Screen Curator Profile Hero */}
-        <section className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8 pt-6 pb-12 lg:pt-8 lg:pb-16 space-y-6">
+        <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-10 sm:pt-6 sm:pb-12 lg:pt-8 lg:pb-16 space-y-5 sm:space-y-6">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-zinc-400">
             <a
               href="/"
@@ -176,12 +176,12 @@ export const ProfilePage: React.FC = () => {
             <span className="text-zinc-200 font-medium">Profile</span>
           </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-stretch">
             {/* Left Column: Portrait, Student · Location, Bio & Primary Actions */}
-            <div className="lg:col-span-7 rounded-2xl border border-zinc-800/90 bg-[#0D0D10] p-6 sm:p-8 flex flex-col justify-between gap-7">
-              <div className="space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-                  <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-zinc-700/80 shrink-0 bg-zinc-900">
+            <div className="lg:col-span-7 rounded-2xl border border-zinc-800/90 bg-[#0D0D10] p-5 sm:p-8 flex flex-col justify-between gap-6 sm:gap-7 min-w-0">
+              <div className="space-y-5 sm:space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
+                  <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-zinc-700/80 shrink-0 bg-zinc-900">
                     <ResilientImage
                       src={brand.curatorAvatarUrl}
                       alt={brand.curatorName}
@@ -189,8 +189,8 @@ export const ProfilePage: React.FC = () => {
                     />
                   </div>
 
-                  <div className="min-w-0 space-y-2">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-400">
                       <span className="text-zinc-200 font-medium">{tagline}</span>
                       {location && (
                         <>
@@ -200,19 +200,23 @@ export const ProfilePage: React.FC = () => {
                       )}
                     </div>
 
-                    <h1 className="font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-semibold leading-[1.08] tracking-tight text-white text-balance">
+                    <h1 className="font-display text-[clamp(1.75rem,3.4vw,2.9rem)] font-semibold leading-[1.08] tracking-tight text-white text-balance break-words">
                       {brand.curatorName}
                     </h1>
 
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400 font-mono-tabular">
-                      {brand.spotifyHandle && <span>{brand.spotifyHandle}</span>}
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-400 font-mono-tabular min-w-0">
+                      {brand.spotifyHandle && (
+                        <span className="break-all sm:break-normal sm:truncate max-w-full">
+                          {brand.spotifyHandle}
+                        </span>
+                      )}
                       {brand.spotifyHandle && websiteHref && <span aria-hidden="true">·</span>}
                       {websiteHref && (
                         <a
                           href={websiteHref}
                           target="_blank"
                           rel="me noopener noreferrer"
-                          className="font-sans text-zinc-300 hover:text-white underline underline-offset-4"
+                          className="font-sans text-zinc-300 hover:text-white underline underline-offset-4 break-all sm:break-normal"
                         >
                           HimanshuChandelkar.in
                         </a>
@@ -234,14 +238,14 @@ export const ProfilePage: React.FC = () => {
               </div>
 
               {/* Primary Profile Actions */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
                 {brand.spotifyProfileUrl && (
                   <a
                     href={sanitizeExternalUrl(brand.spotifyProfileUrl)}
                     target="_blank"
                     rel="me noopener noreferrer"
                     style={{ backgroundColor: accent, color: accentText }}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] rounded-lg text-sm font-semibold transition-all duration-150 hover:opacity-95 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] sm:min-h-[42px] rounded-lg text-sm font-semibold transition-all duration-150 hover:opacity-95 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
                     <IconGlyph name="spotify" className="w-4 h-4 shrink-0" />
                     <span>Follow on Spotify</span>
@@ -253,7 +257,7 @@ export const ProfilePage: React.FC = () => {
                     href={websiteHref}
                     target="_blank"
                     rel="me noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg border border-zinc-700 bg-transparent hover:bg-zinc-900 hover:border-zinc-500 text-sm font-medium text-zinc-100 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2.5 min-h-[44px] sm:min-h-[42px] rounded-lg border border-zinc-700 bg-transparent hover:bg-zinc-900 hover:border-zinc-500 text-xs sm:text-sm font-medium text-zinc-100 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
                   >
                     <IconGlyph name="globe" className="w-4 h-4 text-zinc-400 shrink-0" />
                     <span>Main Website</span>
@@ -264,7 +268,7 @@ export const ProfilePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleCopyProfileUrl}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-sm font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2.5 min-h-[44px] sm:min-h-[42px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
                 >
                   {copiedProfile ? (
                     <Check className="w-4 h-4 shrink-0" style={{ color: accent }} />
@@ -367,35 +371,35 @@ export const ProfilePage: React.FC = () => {
           </div>
 
           {/* Full-Width Spotify & Curation Stats Row */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 border border-zinc-800/90 rounded-2xl bg-[#0B0B0E] divide-y lg:divide-y-0 lg:divide-x divide-zinc-800/90">
-            <div className="p-5 sm:p-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-zinc-800/90 border border-zinc-800/90 rounded-2xl overflow-hidden">
+            <div className="bg-[#0B0B0E] p-4 sm:p-6">
               <p className="text-xs text-zinc-400">Spotify Followers</p>
-              <div className="mt-1 flex items-baseline gap-2">
-                <p className="font-display text-2xl font-semibold text-white font-mono-tabular">
+              <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <p className="font-display text-xl sm:text-2xl font-semibold text-white font-mono-tabular">
                   {brand.followersCount || '0'}
                 </p>
                 {brand.followingCount && (
-                  <span className="text-xs text-zinc-500 font-mono-tabular">
+                  <span className="text-[11px] sm:text-xs text-zinc-500 font-mono-tabular whitespace-nowrap">
                     · {brand.followingCount} following
                   </span>
                 )}
               </div>
             </div>
-            <div className="p-5 sm:p-6">
+            <div className="bg-[#0B0B0E] p-4 sm:p-6">
               <p className="text-xs text-zinc-400">Public Playlists</p>
-              <p className="mt-1 font-display text-2xl font-semibold text-white font-mono-tabular">
+              <p className="mt-1 font-display text-xl sm:text-2xl font-semibold text-white font-mono-tabular">
                 {String(visiblePlaylists.length).padStart(2, '0')}
               </p>
             </div>
-            <div className="p-5 sm:p-6">
+            <div className="bg-[#0B0B0E] p-4 sm:p-6">
               <p className="text-xs text-zinc-400">Sequenced Tracks</p>
-              <p className="mt-1 font-display text-2xl font-semibold text-white font-mono-tabular">
+              <p className="mt-1 font-display text-xl sm:text-2xl font-semibold text-white font-mono-tabular">
                 {totalTracksCount}
               </p>
             </div>
-            <div className="p-5 sm:p-6">
+            <div className="bg-[#0B0B0E] p-4 sm:p-6">
               <p className="text-xs text-zinc-400">Archive Runtime</p>
-              <p className="mt-1 font-display text-2xl font-semibold text-white font-mono-tabular">
+              <p className="mt-1 font-display text-xl sm:text-2xl font-semibold text-white font-mono-tabular">
                 {totalRuntime}
               </p>
             </div>
@@ -407,9 +411,9 @@ export const ProfilePage: React.FC = () => {
           id="connect"
           className="border-y border-zinc-800/80 bg-[#08080A]"
         >
-          <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8 py-12 lg:py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="space-y-2.5 max-w-xl">
-              <h2 className="font-display text-2xl font-semibold tracking-tight text-white">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
+            <div className="space-y-2.5 max-w-xl min-w-0">
+              <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-white">
                 {curator.connectHeading || 'Connect & Direct Links'}
               </h2>
               <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
@@ -417,10 +421,10 @@ export const ProfilePage: React.FC = () => {
               </p>
 
               {contactEmail && (
-                <div className="pt-2 flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+                <div className="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs sm:text-sm min-w-0">
                   <a
                     href={`mailto:${contactEmail}`}
-                    className="inline-flex items-center gap-2 font-mono-tabular text-zinc-100 hover:text-white underline underline-offset-4"
+                    className="inline-flex items-center gap-2 font-mono-tabular text-zinc-100 hover:text-white underline underline-offset-4 break-all sm:break-normal"
                   >
                     <Mail className="w-4 h-4 text-zinc-400 shrink-0" />
                     <span>{contactEmail}</span>
@@ -428,7 +432,7 @@ export const ProfilePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[38px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
                   >
                     {copiedEmail ? (
                       <Check className="w-3.5 h-3.5 shrink-0" style={{ color: accent }} />
@@ -500,7 +504,7 @@ export const ProfilePage: React.FC = () => {
 
         {/* Highlighted Playlists Shelf */}
         {highlightedPlaylists.length > 0 && (
-          <section className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8 py-14 lg:py-16 space-y-8">
+          <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 lg:py-16 space-y-6 sm:space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="space-y-1.5">
                 <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-white">
@@ -624,9 +628,9 @@ export const ProfilePage: React.FC = () => {
 
       {/* Quiet Editorial Footer */}
       <footer className="border-t border-zinc-800/80 bg-[#050505]">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500">
-          <p>{brand.footerCopyright}</p>
-          <p>{brand.footerSubline}</p>
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-8 pb-[max(1.75rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 text-xs text-zinc-500">
+          <p className="break-words">{brand.footerCopyright}</p>
+          <p className="break-words">{brand.footerSubline}</p>
         </div>
       </footer>
     </div>

@@ -326,7 +326,7 @@ export const SpotifyImportModal: React.FC<SpotifyImportModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="spotify-import-title"
@@ -338,16 +338,16 @@ export const SpotifyImportModal: React.FC<SpotifyImportModalProps> = ({
         className="fixed inset-0 bg-black/80 backdrop-blur-sm cursor-pointer"
       />
 
-      <div className="relative z-10 w-full max-w-2xl max-h-[90vh] rounded-2xl border border-zinc-800 bg-[#0D0D10] flex flex-col shadow-2xl overflow-hidden">
+      <div className="relative z-10 w-full max-w-2xl max-h-[92dvh] rounded-2xl border border-zinc-800 bg-[#0D0D10] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between gap-4 shrink-0">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-zinc-800 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <span style={{ color: accentColor }} className="inline-flex items-center shrink-0">
               <IconGlyph name="spotify" className="w-5 h-5" />
             </span>
             <h2
               id="spotify-import-title"
-              className="font-display text-lg font-semibold text-white truncate"
+              className="font-display text-base sm:text-lg font-semibold text-white truncate"
             >
               {pendingActionLabel ? 'Connect Spotify to Sync' : 'Sync & Import from Spotify'}
             </h2>
@@ -356,14 +356,14 @@ export const SpotifyImportModal: React.FC<SpotifyImportModalProps> = ({
             type="button"
             disabled={importing}
             onClick={onClose}
-            className="w-9 h-9 rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-zinc-300 hover:text-white flex items-center justify-center cursor-pointer disabled:opacity-40"
+            className="w-10 h-10 rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-zinc-300 hover:text-white flex items-center justify-center cursor-pointer disabled:opacity-40 shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-5">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-5">
           {!accessToken || pendingActionLabel ? (
             <div className="space-y-5">
               {pendingActionLabel && (
@@ -647,7 +647,7 @@ export const SpotifyImportModal: React.FC<SpotifyImportModalProps> = ({
 
         {/* Footer */}
         {accessToken && !pendingActionLabel && (
-          <div className="px-6 py-4 border-t border-zinc-800 bg-[#08080A] flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div className="px-4 sm:px-6 py-3.5 sm:py-4 pb-[max(0.875rem,env(safe-area-inset-bottom))] border-t border-zinc-800 bg-[#08080A] flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 shrink-0">
             <div>
               {existingLibraryMatches.length > 0 && (
                 <button

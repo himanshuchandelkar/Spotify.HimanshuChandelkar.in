@@ -138,7 +138,7 @@ export const PlaylistsIndexPage: React.FC = () => {
     <div className="min-h-screen bg-[#050505] text-[#F4F4F5] flex flex-col">
       <ShowcaseHeader />
 
-      <main className="flex-1 max-w-[1200px] w-full mx-auto px-5 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8">
+      <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-14 space-y-6 sm:space-y-8">
         {/* Breadcrumb & Page Heading */}
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-xs text-zinc-400">
@@ -236,7 +236,7 @@ export const PlaylistsIndexPage: React.FC = () => {
             <div
               role="tablist"
               aria-label="Filter playlists by category"
-              className="inline-flex items-center gap-1 p-1 rounded-xl border border-zinc-800/90 bg-[#0D0D10] overflow-x-auto max-w-full"
+              className="flex sm:inline-flex items-center gap-1 p-1 rounded-xl border border-zinc-800/90 bg-[#0D0D10] overflow-x-auto no-scrollbar max-w-full"
             >
               {categories.map((cat) => {
                 const isActive = selectedCategory === cat.name;
@@ -248,7 +248,7 @@ export const PlaylistsIndexPage: React.FC = () => {
                     aria-selected={isActive}
                     onClick={() => handleSelectCategory(cat.name)}
                     style={isActive ? { backgroundColor: accent, color: accentText } : undefined}
-                    className={`inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                    className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 min-h-[42px] sm:min-h-[40px] rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                       isActive
                         ? 'font-semibold'
                         : 'font-medium text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900/70'
@@ -271,7 +271,7 @@ export const PlaylistsIndexPage: React.FC = () => {
               <div
                 role="tablist"
                 aria-label="Refine playlists by tag"
-                className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0"
+                className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 max-w-full"
               >
                 {moods.map((mood) => {
                   const isActive = selectedMood === mood;
@@ -282,7 +282,7 @@ export const PlaylistsIndexPage: React.FC = () => {
                       type="button"
                       aria-selected={isActive}
                       onClick={() => setSelectedMood(mood)}
-                      className={`px-3.5 py-2 min-h-[40px] rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                      className={`px-3.5 py-2 min-h-[42px] sm:min-h-[40px] rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                         isActive
                           ? 'bg-zinc-800 border border-zinc-600 text-white'
                           : 'bg-[#111113] border border-zinc-800/90 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700'
@@ -353,19 +353,19 @@ export const PlaylistsIndexPage: React.FC = () => {
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-                    <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between gap-3 text-xs text-zinc-300">
-                      <div className="flex items-center gap-2 truncate">
-                        <span>{resolvePlaylistCategory(playlist)}</span>
+                    <div className="absolute bottom-3.5 left-4 right-4 sm:bottom-4 sm:left-5 sm:right-5 flex items-center justify-between gap-3 text-xs text-zinc-300">
+                      <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 truncate">
+                        <span className="truncate">{resolvePlaylistCategory(playlist)}</span>
                         <span aria-hidden="true">·</span>
-                        <span>{playlist.mood}</span>
+                        <span className="truncate">{playlist.mood}</span>
+                        <span aria-hidden="true" className="hidden sm:inline">·</span>
+                        <span className="hidden sm:inline font-mono-tabular">{playlist.year}</span>
                         <span aria-hidden="true">·</span>
-                        <span className="font-mono-tabular">{playlist.year}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-mono-tabular">{playlist.tracks.length} tracks</span>
+                        <span className="font-mono-tabular shrink-0">{playlist.tracks.length} tracks</span>
                         {runtime !== '0m' && (
                           <>
-                            <span aria-hidden="true">·</span>
-                            <span className="font-mono-tabular">{runtime}</span>
+                            <span aria-hidden="true" className="hidden sm:inline">·</span>
+                            <span className="hidden sm:inline font-mono-tabular">{runtime}</span>
                           </>
                         )}
                       </div>
@@ -375,9 +375,9 @@ export const PlaylistsIndexPage: React.FC = () => {
                     </div>
                   </a>
 
-                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
+                  <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between gap-4 sm:gap-5">
                     <div className="space-y-2">
-                      <h2 className="font-display text-xl font-semibold tracking-tight text-white text-balance">
+                      <h2 className="font-display text-lg sm:text-xl font-semibold tracking-tight text-white text-balance">
                         <a
                           href={detailPath}
                           onClick={(e) => {
@@ -397,7 +397,7 @@ export const PlaylistsIndexPage: React.FC = () => {
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
                       <a
                         href={detailPath}
                         onClick={(e) => {
@@ -405,7 +405,7 @@ export const PlaylistsIndexPage: React.FC = () => {
                           navigate(detailPath);
                         }}
                         style={{ backgroundColor: accent, color: accentText }}
-                        className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold transition-opacity hover:opacity-95 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                        className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2 min-h-[42px] sm:min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold transition-opacity hover:opacity-95 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                       >
                         <ListMusic className="w-4 h-4 shrink-0" />
                         <span>Open Playlist</span>
@@ -415,18 +415,18 @@ export const PlaylistsIndexPage: React.FC = () => {
                         href={sanitizeExternalUrl(playlist.spotifyUrl)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-lg border border-zinc-800 bg-zinc-900/60 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                        className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 min-h-[42px] sm:min-h-[40px] rounded-lg border border-zinc-800 bg-zinc-900/60 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
                       >
-                        <IconGlyph name="spotify" className="w-3.5 h-3.5" />
+                        <IconGlyph name="spotify" className="w-3.5 h-3.5 shrink-0" />
                         <span>Spotify</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
+                        <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
                       </a>
 
                       <button
                         type="button"
                         onClick={() => handleCopyPageLink(playlist)}
                         aria-label={`Copy page link for ${playlist.title}`}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-800 bg-zinc-900/60 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                        className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 min-h-[42px] sm:min-h-[40px] rounded-lg border border-zinc-800 bg-zinc-900/60 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
                       >
                         {copiedId === playlist.id ? (
                           <Check className="w-3.5 h-3.5 shrink-0" style={{ color: accent }} />
@@ -445,9 +445,9 @@ export const PlaylistsIndexPage: React.FC = () => {
       </main>
 
       <footer className="border-t border-zinc-800/80 bg-[#050505]">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500">
-          <p>{brand.footerCopyright}</p>
-          <p>{brand.footerSubline}</p>
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-8 pb-[max(1.75rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 text-xs text-zinc-500">
+          <p className="break-words">{brand.footerCopyright}</p>
+          <p className="break-words">{brand.footerSubline}</p>
         </div>
       </footer>
     </div>

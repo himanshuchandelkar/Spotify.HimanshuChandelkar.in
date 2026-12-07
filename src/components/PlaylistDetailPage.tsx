@@ -154,10 +154,10 @@ export const PlaylistDetailPage: React.FC<PlaylistDetailPageProps> = ({ slug }) 
     <div className="min-h-screen bg-[#050505] text-[#F4F4F5] flex flex-col">
       <ShowcaseHeader />
 
-      <main className="flex-1 max-w-[1200px] w-full mx-auto px-5 sm:px-6 lg:px-8 py-8 lg:py-12 space-y-12">
+      <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12 space-y-10 sm:space-y-12">
         {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center justify-between gap-4 text-xs text-zinc-400">
-          <div className="flex items-center gap-2 min-w-0 truncate">
+        <nav aria-label="Breadcrumb" className="flex items-center justify-between gap-3 text-xs text-zinc-400">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 truncate">
             <a
               href="/"
               onClick={(e) => {
@@ -192,14 +192,15 @@ export const PlaylistDetailPage: React.FC<PlaylistDetailPageProps> = ({ slug }) 
             className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>All Playlists</span>
+            <span className="hidden sm:inline">All Playlists</span>
+            <span className="sm:hidden">All</span>
           </a>
         </nav>
 
         {/* Split-Screen Editorial Playlist Hero */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-stretch">
           <div className="lg:col-span-5">
-            <div className="aspect-square w-full max-w-[440px] lg:max-w-none rounded-2xl overflow-hidden border border-zinc-800/90 bg-[#111113]">
+            <div className="aspect-square w-full max-w-[300px] sm:max-w-[380px] lg:max-w-none mx-auto lg:mx-0 rounded-2xl overflow-hidden border border-zinc-800/90 bg-[#111113]">
               <ResilientImage
                 src={playlist.coverUrl}
                 alt={`${playlist.title} cover artwork`}
@@ -209,7 +210,7 @@ export const PlaylistDetailPage: React.FC<PlaylistDetailPageProps> = ({ slug }) 
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-2xl border border-zinc-800/90 bg-[#0D0D10] p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-7 rounded-2xl border border-zinc-800/90 bg-[#0D0D10] p-5 sm:p-8 flex flex-col justify-between gap-6 min-w-0">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
                 <span className="text-zinc-200 font-medium">{resolvePlaylistCategory(playlist)}</span>
@@ -253,7 +254,7 @@ export const PlaylistDetailPage: React.FC<PlaylistDetailPageProps> = ({ slug }) 
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ backgroundColor: accent, color: accentText }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] rounded-lg text-sm font-semibold transition-opacity hover:opacity-95 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] sm:min-h-[42px] rounded-lg text-sm font-semibold transition-opacity hover:opacity-95 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <IconGlyph name="spotify" className="w-4 h-4 shrink-0" />
                 <span>Play on Spotify</span>
@@ -264,14 +265,14 @@ export const PlaylistDetailPage: React.FC<PlaylistDetailPageProps> = ({ slug }) 
                 onClick={() =>
                   copyText(fullPageUrl, 'page', `Copied page link for "${playlist.title}"`)
                 }
-                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2.5 min-h-[44px] sm:min-h-[42px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
               >
                 {copiedType === 'page' ? (
                   <Check className="w-4 h-4 shrink-0" style={{ color: accent }} />
                 ) : (
                   <Share2 className="w-4 h-4 text-zinc-400 shrink-0" />
                 )}
-                <span>{copiedType === 'page' ? 'Page Link Copied' : 'Copy Page Link'}</span>
+                <span>{copiedType === 'page' ? 'Copied' : 'Copy Page Link'}</span>
               </button>
 
               <button
@@ -283,14 +284,14 @@ export const PlaylistDetailPage: React.FC<PlaylistDetailPageProps> = ({ slug }) 
                     `Copied "${playlist.title}" Spotify URL`
                   )
                 }
-                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2.5 min-h-[44px] sm:min-h-[42px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
               >
                 {copiedType === 'spotify' ? (
                   <Check className="w-4 h-4 shrink-0" style={{ color: accent }} />
                 ) : (
                   <Copy className="w-4 h-4 text-zinc-400 shrink-0" />
                 )}
-                <span>{copiedType === 'spotify' ? 'Spotify Link Copied' : 'Copy Spotify URL'}</span>
+                <span>{copiedType === 'spotify' ? 'Copied' : 'Copy Spotify URL'}</span>
               </button>
 
               {playlist.customButtons.map((btn) => (
@@ -374,16 +375,19 @@ export const PlaylistDetailPage: React.FC<PlaylistDetailPageProps> = ({ slug }) 
                       onMouseLeave={() =>
                         setHoveredTrackId((prev) => (prev === track.id ? null : prev))
                       }
+                      onClick={() =>
+                        setHoveredTrackId((prev) => (prev === track.id ? null : track.id))
+                      }
                       onFocus={() => setHoveredTrackId(track.id)}
                       onBlur={() =>
                         setHoveredTrackId((prev) => (prev === track.id ? null : prev))
                       }
-                      className={`group flex items-center justify-between gap-4 px-4 sm:px-5 py-3.5 transition-colors ${
+                      className={`group flex items-center justify-between gap-2.5 sm:gap-4 px-3.5 sm:px-5 py-3 transition-colors cursor-pointer ${
                         isHovered ? 'bg-zinc-900/75' : 'hover:bg-zinc-900/50'
                       }`}
                     >
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <span className="w-6 text-xs font-mono-tabular text-zinc-500 shrink-0">
+                      <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
+                        <span className="w-5 sm:w-6 text-xs font-mono-tabular text-zinc-500 shrink-0">
                           {String(originalIndex + 1).padStart(2, '0')}
                         </span>
                         <div className="min-w-0">
@@ -394,7 +398,7 @@ export const PlaylistDetailPage: React.FC<PlaylistDetailPageProps> = ({ slug }) 
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-3 shrink-0">
+                      <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
                         <span className="text-xs font-mono-tabular text-zinc-500">
                           {track.duration}
                         </span>
@@ -402,8 +406,9 @@ export const PlaylistDetailPage: React.FC<PlaylistDetailPageProps> = ({ slug }) 
                           href={sanitizeExternalUrl(track.spotifyTrackUrl || playlist.spotifyUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
                           aria-label={`Open ${track.title} on Spotify`}
-                          className="p-2 rounded-md text-zinc-500 hover:text-white hover:bg-zinc-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                          className="w-9 h-9 rounded-md text-zinc-500 hover:text-white hover:bg-zinc-800 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
@@ -424,7 +429,7 @@ export const PlaylistDetailPage: React.FC<PlaylistDetailPageProps> = ({ slug }) 
               hoveredTrack={hoveredTrack}
             />
             <p className="text-xs text-zinc-500 leading-relaxed px-1">
-              Hover over any track in the list to compare its energy, acousticness, and mood
+              Hover or tap any track in the list to compare its energy, acousticness, and mood
               valence against the playlist average.
             </p>
           </div>
@@ -497,9 +502,9 @@ export const PlaylistDetailPage: React.FC<PlaylistDetailPageProps> = ({ slug }) 
       </main>
 
       <footer className="border-t border-zinc-800/80 bg-[#050505]">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500">
-          <p>{brand.footerCopyright}</p>
-          <p>{brand.footerSubline}</p>
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-8 pb-[max(1.75rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 text-xs text-zinc-500">
+          <p className="break-words">{brand.footerCopyright}</p>
+          <p className="break-words">{brand.footerSubline}</p>
         </div>
       </footer>
     </div>

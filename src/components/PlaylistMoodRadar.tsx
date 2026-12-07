@@ -61,11 +61,11 @@ export const PlaylistMoodRadar: React.FC<PlaylistMoodRadarProps> = ({
     const svgEl = svgRef.current;
     if (!svgEl || tracks.length === 0) return;
 
-    const width = 240;
+    const width = 300;
     const height = 220;
     const cx = width / 2;
-    const cy = height / 2 + 8;
-    const maxRadius = 70;
+    const cy = height / 2 + 10;
+    const maxRadius = 62;
     const levels = [0.25, 0.5, 0.75, 1];
 
     const rScale = d3.scaleLinear().domain([0, 1]).range([0, maxRadius]);
@@ -122,7 +122,7 @@ export const PlaylistMoodRadar: React.FC<PlaylistMoodRadarProps> = ({
         .attr('stroke', '#27272A')
         .attr('stroke-width', 1);
 
-      const labelRadius = maxRadius + 20;
+      const labelRadius = maxRadius + 18;
       const lx = labelRadius * sin;
       const ly = -labelRadius * cos;
 
@@ -183,17 +183,17 @@ export const PlaylistMoodRadar: React.FC<PlaylistMoodRadarProps> = ({
 
   return (
     <div className="p-4 sm:p-5 rounded-xl bg-[#141418] border border-zinc-800/80 space-y-4">
-      <div className="flex items-center justify-between gap-3">
-        <div>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
           <h3 className="font-display text-sm font-semibold text-white">Playlist Mood</h3>
-          <p className="text-xs text-zinc-400">
+          <p className="text-xs text-zinc-400 truncate">
             {hoveredTrack
               ? `Comparing: ${hoveredTrack.title}`
               : 'Average audio profile across all tracks'}
           </p>
         </div>
         {hoveredTrack && (
-          <span className="text-[11px] font-mono-tabular text-zinc-300 shrink-0">
+          <span className="text-[11px] font-mono-tabular text-zinc-300 shrink-0 whitespace-nowrap">
             Dashed = Track
           </span>
         )}
@@ -205,12 +205,12 @@ export const PlaylistMoodRadar: React.FC<PlaylistMoodRadarProps> = ({
         </p>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-          <div className="sm:col-span-6 flex items-center justify-center">
+          <div className="sm:col-span-6 flex items-center justify-center overflow-hidden">
             <svg
               ref={svgRef}
               role="img"
               aria-label="Playlist Mood radar chart showing Energy, Acousticness, and Valence"
-              className="w-full max-w-[240px] h-auto overflow-visible"
+              className="w-full max-w-[280px] h-auto"
             />
           </div>
 

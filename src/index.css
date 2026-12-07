@@ -11,14 +11,31 @@
     background-color: #050505;
     color: #f4f4f5;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     background-color: #050505;
     color: #f4f4f5;
     letter-spacing: 0.01em;
-    overflow-x: hidden;
+    overflow-x: clip;
+    min-height: 100dvh;
   }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .font-display {

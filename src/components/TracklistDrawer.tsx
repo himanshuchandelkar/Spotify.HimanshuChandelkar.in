@@ -85,21 +85,21 @@ export const TracklistDrawer: React.FC<TracklistDrawerProps> = ({
       />
 
       {/* Slide-over Panel */}
-      <aside className="relative z-10 w-full max-w-[540px] h-full bg-[#0D0D10] border-l border-zinc-800 flex flex-col shadow-2xl">
+      <aside className="relative z-10 w-full max-w-[540px] h-[100dvh] bg-[#0D0D10] border-l border-zinc-800 flex flex-col shadow-2xl">
         {/* Drawer Header */}
-        <div className="px-6 py-4 border-b border-zinc-800/80 flex items-center justify-between gap-4 shrink-0">
-          <div className="flex items-center gap-2 text-xs text-zinc-400 font-medium truncate">
-            <span>{resolvePlaylistCategory(playlist)}</span>
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-zinc-800/80 flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-zinc-400 font-medium min-w-0 truncate">
+            <span className="truncate">{resolvePlaylistCategory(playlist)}</span>
             <span aria-hidden="true">·</span>
-            <span>{playlist.mood}</span>
+            <span className="truncate">{playlist.mood}</span>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
+            <span className="hidden sm:inline font-mono-tabular">{playlist.year}</span>
             <span aria-hidden="true">·</span>
-            <span className="font-mono-tabular">{playlist.year}</span>
-            <span aria-hidden="true">·</span>
-            <span className="font-mono-tabular">{playlist.tracks.length} tracks</span>
+            <span className="font-mono-tabular shrink-0">{playlist.tracks.length} tracks</span>
             {totalRuntime !== '0m' && (
               <>
-                <span aria-hidden="true">·</span>
-                <span className="font-mono-tabular">{totalRuntime}</span>
+                <span aria-hidden="true" className="hidden sm:inline">·</span>
+                <span className="hidden sm:inline font-mono-tabular">{totalRuntime}</span>
               </>
             )}
           </div>
@@ -114,40 +114,42 @@ export const TracklistDrawer: React.FC<TracklistDrawerProps> = ({
         </div>
 
         {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5 sm:space-y-6">
           {/* Cover + Title Block */}
-          <div className="flex flex-col sm:flex-row gap-5 items-start">
-            <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-xl overflow-hidden border border-zinc-800 shrink-0 bg-zinc-900">
+          <div className="flex flex-row gap-4 sm:gap-5 items-start">
+            <div className="w-20 h-20 sm:w-32 sm:h-32 rounded-xl overflow-hidden border border-zinc-800 shrink-0 bg-zinc-900">
               <ResilientImage
                 src={playlist.coverUrl}
                 alt={`${playlist.title} cover artwork`}
                 fallbackTitle={playlist.title}
               />
             </div>
-            <div className="min-w-0 flex-1 space-y-2">
+            <div className="min-w-0 flex-1 space-y-1.5 sm:space-y-2">
               {playlist.featured && (
                 <p className="text-xs font-medium text-zinc-400">Featured Collection</p>
               )}
               <h2
                 id="drawer-playlist-title"
-                className="font-display text-2xl font-semibold tracking-tight text-white text-balance"
+                className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-white text-balance break-words"
               >
                 {playlist.title}
               </h2>
-              <p className="text-sm text-zinc-400 leading-relaxed">{playlist.description}</p>
+              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                {playlist.description}
+              </p>
             </div>
           </div>
 
           {/* Clickable Action Buttons */}
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
             <a
               href={sanitizeExternalUrl(playlist.spotifyUrl)}
               target="_blank"
               rel="noopener noreferrer"
               style={{ backgroundColor: accent, color: accentText }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] rounded-lg text-sm font-semibold transition-transform duration-150 hover:opacity-95 active:scale-[0.98] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 min-h-[44px] sm:min-h-[42px] rounded-lg text-sm font-semibold transition-transform duration-150 hover:opacity-95 active:scale-[0.98] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <IconGlyph name="spotify" className="w-4 h-4" />
+              <IconGlyph name="spotify" className="w-4 h-4 shrink-0" />
               <span>Open in Spotify</span>
             </a>
 
@@ -158,18 +160,18 @@ export const TracklistDrawer: React.FC<TracklistDrawerProps> = ({
                 onClose();
                 navigate(getPlaylistPath(playlist, playlists));
               }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-zinc-200 hover:text-white text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2.5 min-h-[44px] sm:min-h-[42px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
             >
-              <span>Open Full Page</span>
+              <span>Full Page</span>
               <ArrowRight className="w-4 h-4 text-zinc-400 shrink-0" />
             </a>
 
             <button
               type="button"
               onClick={handleCopySpotify}
-              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-zinc-200 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2.5 min-h-[44px] sm:min-h-[42px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-zinc-200 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
             >
-              {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+              {copied ? <Check className="w-4 h-4 shrink-0" /> : <Copy className="w-4 h-4 shrink-0" />}
               <span>{copied ? 'Link Copied' : 'Copy Link'}</span>
             </button>
 
@@ -179,9 +181,9 @@ export const TracklistDrawer: React.FC<TracklistDrawerProps> = ({
                 href={sanitizeExternalUrl(btn.url)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg border border-zinc-800 bg-transparent hover:bg-zinc-900 text-zinc-300 hover:text-white text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 min-h-[44px] sm:min-h-[42px] rounded-lg border border-zinc-800 bg-transparent hover:bg-zinc-900 text-zinc-300 hover:text-white text-xs sm:text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
               >
-                <IconGlyph name={btn.icon} className="w-4 h-4" />
+                <IconGlyph name={btn.icon} className="w-4 h-4 shrink-0" />
                 <span>{btn.label}</span>
               </a>
             ))}
@@ -225,10 +227,15 @@ export const TracklistDrawer: React.FC<TracklistDrawerProps> = ({
                     key={track.id}
                     onMouseEnter={() => setHoveredTrackId(track.id)}
                     onMouseLeave={() => setHoveredTrackId(null)}
-                    className="group py-3 flex items-center justify-between gap-4 hover:bg-zinc-900/50 -mx-2 px-2 rounded-lg transition-colors"
+                    onClick={() =>
+                      setHoveredTrackId((prev) => (prev === track.id ? null : track.id))
+                    }
+                    className={`group py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-4 -mx-2 px-2 rounded-lg transition-colors cursor-pointer ${
+                      hoveredTrackId === track.id ? 'bg-zinc-900/75' : 'hover:bg-zinc-900/50'
+                    }`}
                   >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <span className="w-6 text-right text-xs font-mono-tabular text-zinc-500 shrink-0">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="w-5 sm:w-6 text-right text-xs font-mono-tabular text-zinc-500 shrink-0">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <div className="min-w-0">
@@ -237,7 +244,7 @@ export const TracklistDrawer: React.FC<TracklistDrawerProps> = ({
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 shrink-0">
+                    <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
                       <span className="text-xs font-mono-tabular text-zinc-500">
                         {track.duration || '—'}
                       </span>
@@ -245,8 +252,9 @@ export const TracklistDrawer: React.FC<TracklistDrawerProps> = ({
                         href={sanitizeExternalUrl(track.spotifyTrackUrl || playlist.spotifyUrl)}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
                         aria-label={`Open ${track.title} on Spotify`}
-                        className="w-8 h-8 rounded-md border border-transparent group-hover:border-zinc-700 text-zinc-400 hover:text-white hover:bg-zinc-800 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                        className="w-9 h-9 rounded-md border border-transparent group-hover:border-zinc-700 text-zinc-400 hover:text-white hover:bg-zinc-800 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
@@ -260,12 +268,12 @@ export const TracklistDrawer: React.FC<TracklistDrawerProps> = ({
 
         {/* Drawer Footer Navigation */}
         {(prevPlaylist || nextPlaylist) && (
-          <div className="px-6 py-3.5 border-t border-zinc-800/80 bg-[#0A0A0D] flex items-center justify-between gap-4 shrink-0">
+          <div className="px-4 sm:px-6 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-zinc-800/80 bg-[#0A0A0D] flex items-center justify-between gap-3 shrink-0">
             <button
               type="button"
               disabled={!prevPlaylist}
               onClick={() => prevPlaylist && onSelectPlaylist(prevPlaylist.id)}
-              className="inline-flex items-center gap-2 text-xs font-medium text-zinc-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none py-2 cursor-pointer truncate max-w-[45%]"
+              className="inline-flex items-center gap-2 text-xs font-medium text-zinc-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none py-2.5 min-h-[40px] cursor-pointer truncate max-w-[46%]"
             >
               <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">{prevPlaylist ? prevPlaylist.title : 'Start'}</span>
@@ -275,7 +283,7 @@ export const TracklistDrawer: React.FC<TracklistDrawerProps> = ({
               type="button"
               disabled={!nextPlaylist}
               onClick={() => nextPlaylist && onSelectPlaylist(nextPlaylist.id)}
-              className="inline-flex items-center gap-2 text-xs font-medium text-zinc-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none py-2 cursor-pointer truncate max-w-[45%]"
+              className="inline-flex items-center gap-2 text-xs font-medium text-zinc-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none py-2.5 min-h-[40px] cursor-pointer truncate max-w-[46%]"
             >
               <span className="truncate">{nextPlaylist ? nextPlaylist.title : 'End'}</span>
               <ArrowRight className="w-3.5 h-3.5 shrink-0" />

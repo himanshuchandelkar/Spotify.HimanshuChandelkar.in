@@ -725,27 +725,31 @@ export const AdminStudioPage: React.FC = () => {
     <div className="min-h-screen bg-[#050505] text-[#F4F4F5] flex flex-col">
       {/* Studio Top Bar */}
       <header className="sticky top-0 z-30 border-b border-zinc-800 bg-[#08080B]/95 backdrop-blur-md">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="font-display text-base sm:text-lg font-semibold text-white">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <span className="font-display text-sm sm:text-lg font-semibold text-white truncate max-w-[175px] sm:max-w-none">
               {draft.brand.domainName}
             </span>
-            <span className="text-zinc-600" aria-hidden="true">
+            <span className="text-zinc-600 shrink-0" aria-hidden="true">
               /
             </span>
-            <span className="text-xs sm:text-sm text-zinc-400">Admin Studio</span>
+            <span className="text-xs sm:text-sm text-zinc-400 whitespace-nowrap shrink-0">
+              Admin Studio
+            </span>
             {isDirty && (
-              <span className="text-xs text-amber-300 font-medium">· Unsaved edits</span>
+              <span className="text-xs text-amber-300 font-medium whitespace-nowrap shrink-0">
+                · Unsaved
+              </span>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar max-w-full sm:flex-wrap pb-0.5 sm:pb-0">
             <button
               type="button"
               onClick={handleTriggerSyncAll}
               disabled={syncingAll || Boolean(syncingPlaylistId)}
               title="Refresh tracks, covers & titles from Spotify while keeping your categories, mood tags, years, slugs & notes"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-white whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-white whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
             >
               {syncingAll ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -762,7 +766,7 @@ export const AdminStudioPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs font-medium text-zinc-200 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs font-medium text-zinc-200 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>View Showcase</span>
@@ -771,7 +775,7 @@ export const AdminStudioPage: React.FC = () => {
             <button
               type="button"
               onClick={exportConfigJson}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs font-medium text-zinc-200 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs font-medium text-zinc-200 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export JSON</span>
@@ -781,7 +785,7 @@ export const AdminStudioPage: React.FC = () => {
               type="button"
               onClick={handleSave}
               style={{ backgroundColor: accent, color: accentText }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer hover:opacity-95"
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 min-h-[40px] rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer hover:opacity-95"
             >
               {isDirty ? <Save className="w-3.5 h-3.5" /> : <Check className="w-3.5 h-3.5" />}
               <span>{isDirty ? 'Save Changes' : 'Saved'}</span>
@@ -790,7 +794,7 @@ export const AdminStudioPage: React.FC = () => {
             <button
               type="button"
               onClick={logout}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-800 hover:border-zinc-700 text-xs font-medium text-zinc-400 hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 min-h-[40px] rounded-lg border border-zinc-800 hover:border-zinc-700 text-xs font-medium text-zinc-400 hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out</span>
@@ -799,7 +803,7 @@ export const AdminStudioPage: React.FC = () => {
         </div>
 
         {/* Studio Navigation Tabs */}
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-6 lg:px-8 border-t border-zinc-800/70 flex items-center gap-2 overflow-x-auto py-2">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 border-t border-zinc-800/70 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-2">
           {(
             [
               { id: 'playlists', label: 'Playlists & Tracks' },
@@ -814,7 +818,7 @@ export const AdminStudioPage: React.FC = () => {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-4 py-2 min-h-[38px] rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`px-3.5 sm:px-4 py-2 min-h-[38px] rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   active
                     ? 'bg-zinc-800 text-white'
                     : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900/70'
@@ -828,7 +832,7 @@ export const AdminStudioPage: React.FC = () => {
       </header>
 
       {/* Workspace Body */}
-      <main className="flex-1 max-w-[1320px] w-full mx-auto px-5 sm:px-6 lg:px-8 py-8">
+      <main className="flex-1 max-w-[1320px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
         {/* TAB 1: PLAYLISTS & TRACKS */}
         {activeTab === 'playlists' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -1089,9 +1093,9 @@ export const AdminStudioPage: React.FC = () => {
                             )}
                           </div>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <div className="flex-1 flex items-center rounded-lg border border-zinc-800 bg-[#0A0A0D] focus-within:border-zinc-500 overflow-hidden">
-                            <span className="pl-3.5 pr-1 text-xs font-mono-tabular text-zinc-500 select-none whitespace-nowrap">
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                          <div className="flex-1 min-w-0 flex items-center rounded-lg border border-zinc-800 bg-[#0A0A0D] focus-within:border-zinc-500 overflow-hidden">
+                            <span className="pl-3.5 pr-1 text-xs font-mono-tabular text-zinc-500 select-none whitespace-nowrap shrink-0">
                               /playlist/
                             </span>
                             <input
@@ -1111,7 +1115,7 @@ export const AdminStudioPage: React.FC = () => {
                                 }));
                               }}
                               placeholder={getPlaylistSlug(selectedPlaylist, draft.playlists)}
-                              className="w-full h-11 pr-3.5 bg-transparent text-sm font-mono-tabular text-white placeholder:text-zinc-600 focus:outline-none"
+                              className="w-full min-w-0 h-11 pr-3.5 bg-transparent text-sm font-mono-tabular text-white placeholder:text-zinc-600 focus:outline-none"
                             />
                           </div>
                           <a
@@ -1124,7 +1128,7 @@ export const AdminStudioPage: React.FC = () => {
                               }
                               navigate(getPlaylistPath(selectedPlaylist, config.playlists));
                             }}
-                            className="inline-flex items-center gap-1.5 px-3.5 h-11 rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs font-medium text-zinc-200 hover:text-white whitespace-nowrap shrink-0"
+                            className="inline-flex items-center justify-center gap-1.5 px-3.5 h-11 rounded-lg border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-xs font-medium text-zinc-200 hover:text-white whitespace-nowrap shrink-0"
                           >
                             <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
                             <span>View Page</span>
